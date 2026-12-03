@@ -3,7 +3,6 @@
 const SSCASN_URL = "https://sscasn.bkn.go.id/";
 const STORAGE = {
   saved: "casn-info-saved",
-  theme: "casn-info-theme",
   compare: "casn-info-compare",
   searches: "casn-info-searches",
 };
@@ -176,21 +175,6 @@ function savePrefs(key, value) {
     return false;
   }
 }
-function setTheme(dark) {
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  $("theme").textContent = dark ? "Tema terang" : "Tema gelap";
-}
-const storedTheme = read(STORAGE.theme, null);
-setTheme(
-  storedTheme
-    ? storedTheme === "dark"
-    : window.matchMedia("(prefers-color-scheme: dark)").matches,
-);
-$("theme").onclick = () => {
-  const dark = document.documentElement.dataset.theme !== "dark";
-  setTheme(dark);
-  savePrefs(STORAGE.theme, dark ? "dark" : "light");
-};
 
 /* ---------- Data ---------- */
 const NUMERIC = [
@@ -371,6 +355,10 @@ function apply() {
   $("saved-count").textContent = num(bookmarks.size);
   $("saved").setAttribute("aria-pressed", String(state.saved));
   $("mobile-saved-count").textContent = num(bookmarks.size);
+  $("nav-saved-count").textContent = num(bookmarks.size);
+  $("nav-saved").setAttribute("aria-pressed", String(state.saved));
+  if (state.saved) $("nav-all").removeAttribute("aria-current");
+  else $("nav-all").setAttribute("aria-current", "page");
   $("mobile-saved").setAttribute("aria-pressed", String(state.saved));
   const count = activeFilterCount();
   $("filter-count").textContent = count;
@@ -726,6 +714,7 @@ function toggleSave(id) {
   const nowSaved = bookmarks.has(id);
   $("saved-count").textContent = num(bookmarks.size);
   $("mobile-saved-count").textContent = num(bookmarks.size);
+  $("nav-saved-count").textContent = num(bookmarks.size);
   if (state.saved) apply();
   else
     document
@@ -979,6 +968,7 @@ function renderComparisonStatus() {
   document.body.classList.toggle("has-comparison", count > 0);
   $("compare-summary").textContent = count + " formasi dipilih";
   $("mobile-compare-count").textContent = count;
+  $("nav-compare-count").textContent = count;
   $("compare-open").disabled = count < 2;
   $("compare-open").textContent =
     count < 2 ? "Pilih 1 formasi lagi" : "Bandingkan " + count + " formasi";
@@ -1197,16 +1187,13 @@ const narrowLayout = window.matchMedia("(max-width: 1000px)");
 const filterRail = document.querySelector(".rail");
 function arrangeFilters() {
   if ($("filter-dialog").open) $("filter-dialog").close();
-  (narrowLayout.matches ? $("filter-dialog-body") : $("rail-home")).append(
-    filterRail,
-  );
+  $("filter-dialog-body").append(filterRail);
   $("filter-disclosure").open = true;
 }
 arrangeFilters();
 narrowLayout.addEventListener("change", arrangeFilters);
 $("open-filters").onclick = () => {
-  if (narrowLayout.matches) $("filter-dialog").showModal();
-  else $("filters").scrollIntoView({ block: "start" });
+  $("filter-dialog").showModal();
 };
 $("close-filters").onclick = $("apply-filters").onclick = () => {
   clearTimeout(window.extraFilterTimer);
@@ -1215,7 +1202,9 @@ $("close-filters").onclick = $("apply-filters").onclick = () => {
   $("open-filters").focus();
 };
 
+let searchTrigger = null;
 function openSearches(edit = false) {
+  searchTrigger = document.activeElement;
   $("results-menu").open = false;
   $("searches-dialog").returnValue = "";
   $("searches-dialog").showModal();
@@ -1230,9 +1219,8 @@ $("searches-dialog").addEventListener("close", () => {
     $("results-heading").tabIndex = -1;
     $("results-heading").focus({ preventScroll: true });
   } else {
-    const trigger = $("searches-open").getClientRects().length
-      ? $("searches-open")
-      : $("results-menu").querySelector("summary");
+    const trigger = searchTrigger?.getClientRects().length
+      ? searchTrigger : $("results-menu").querySelector("summary");
     trigger.focus({ preventScroll: true });
   }
 });
@@ -1242,6 +1230,10 @@ $("mobile-all").onclick = () => {
     refresh();
   }
 };
+$("nav-all").onclick = $("mobile-all").onclick;
+$("nav-saved").onclick = $("mobile-saved").onclick;
+$("nav-compare").onclick = openComparison;
+$("nav-searches").onclick = () => openSearches();
 document.addEventListener("click", (e) => {
   if (!e.target.closest("#results-menu")) $("results-menu").open = false;
   if (e.target.closest("#results-menu button")) $("results-menu").open = false;

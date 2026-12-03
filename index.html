@@ -7,16 +7,8 @@
       name="description"
       content="Cari formasi CASN 2026 berdasarkan pendidikan, jurusan, instansi, dan lokasi. Bandingkan kualifikasi, simpan pilihan, lalu periksa di SSCASN BKN."
     />
-    <meta
-      name="theme-color"
-      content="#F4F6FA"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0B1220"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="theme-color" content="#f5f6fa" />
+    <meta name="color-scheme" content="light" />
     <title>CASN Info 2026 | Cari formasi CASN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=6-directory" />
-    <script defer src="app.js?v=6-directory"></script>
+    <link rel="stylesheet" href="style.css?v=7-studio" />
+    <script defer src="app.js?v=7-studio"></script>
   </head>
   <body>
     <a class="skip" href="#query">Langsung ke pencarian</a>
@@ -34,29 +26,24 @@
       <div class="wrap topbar-inner">
         <a class="brand" href="./" aria-label="CASN Info 2026, beranda"
           ><span class="brand-mark" aria-hidden="true">C</span
-          ><span class="brand-name">CASN <b>Info</b></span
-          ><span class="brand-year">2026</span></a
+          ><span class="brand-name">CASN <b>Info</b><small>Direktori formasi 2026</small></span></a
         >
         <nav class="nav" aria-label="Navigasi utama">
-          <a href="#explore">Formasi</a>
-          <a href="#institutions">Instansi</a>
-          <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener"
-            >SSCASN BKN</a
-          >
+          <span class="nav-label">Ruang pencarian</span>
+          <a href="#explore" id="nav-all" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>Semua formasi</a>
+          <button id="nav-saved" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Tersimpan <span id="nav-saved-count" class="nav-count">0</span></button>
+          <button id="nav-compare" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>Perbandingan <span id="nav-compare-count" class="nav-count">0</span></button>
+          <button id="nav-searches" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M8 10h4"/></svg>Pencarian tersimpan</button>
+          <span class="nav-label">Referensi</span>
+          <a href="#institutions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M4 10h16M6 11v8m6-8v8m6-8v8M3 20h18"/></svg>Daftar instansi</a>
+          <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H5v14h14v-5"/></svg>SSCASN BKN</a>
         </nav>
         <div class="topbar-actions">
           <button id="source" class="btn btn-ghost btn-sm" type="button">
             <span class="desktop-label">Tentang data</span
             ><span class="mobile-label">Data</span>
           </button>
-          <button
-            id="theme"
-            class="btn btn-ghost btn-sm"
-            type="button"
-            aria-label="Ganti tema gelap atau terang"
-          >
-            Tema gelap
-          </button>
+          <p class="sidebar-note">Portal independen.<br>Verifikasi persyaratan di SSCASN BKN.</p>
         </div>
       </div>
     </header>
@@ -65,8 +52,9 @@
       <section class="intro" aria-labelledby="title">
         <div class="wrap intro-inner">
           <div class="intro-copy">
-            <h1 id="title">Cari formasi CASN</h1>
-            <p>Temukan pilihan sesuai pendidikan dan lokasi penempatanmu.</p>
+            <p class="page-context">Direktori CASN 2026</p>
+            <h1 id="title">Jelajahi formasi CASN</h1>
+            <p>Cari peluang yang sesuai dengan pendidikan dan rencana penempatanmu.</p>
           </div>
           <div class="searchbox">
             <label for="query" class="searchbox-label"
@@ -86,7 +74,7 @@
                 />
                 <kbd aria-hidden="true">Ctrl K</kbd>
               </div>
-              <a class="btn btn-primary" href="#explore">Cari formasi</a>
+              <a class="btn btn-primary search-submit" href="#explore">Lihat hasil</a>
             </div>
           </div>
           <dl class="stats" aria-label="Ringkasan hasil sesuai filter">
@@ -224,7 +212,7 @@
             <div class="results-tools">
               <button
                 id="open-filters"
-                class="btn btn-outline mobile-filter-button"
+                class="btn btn-outline filter-button"
                 type="button"
               >
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
