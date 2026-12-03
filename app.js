@@ -1175,7 +1175,7 @@ $("detail-share").onclick = () => {
   if (!activeRow) return;
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set("formasi", activeRow.id);
-  shareURL(url.href, activeRow.nama_jabatan);
+  openFormasiImageShare(activeRow, url.href);
 };
 $("mobile-saved").onclick = () => {
   $("saved").click();

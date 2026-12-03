@@ -17,7 +17,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="style.css?v=7-studio" />
-    <script defer src="app.js?v=7-studio"></script>
+    <script defer src="app.js?v=8-image-share"></script>
+    <script defer src="share-image.js?v=1"></script>
   </head>
   <body>
     <a class="skip" href="#query">Langsung ke pencarian</a>
@@ -565,6 +566,11 @@
       >
     </nav>
 
+    <dialog id="image-share-dialog" class="searches-dialog" aria-labelledby="image-share-title">
+      <div class="sheet-head"><div><h2 id="image-share-title">Bagikan gambar formasi</h2><p>Detail lengkap dibagi menjadi beberapa gambar jika diperlukan.</p></div><button id="image-share-close" class="btn btn-ghost" type="button" aria-label="Tutup pratinjau gambar">Tutup</button></div>
+      <div id="image-share-preview" class="sheet-body" aria-live="polite"></div>
+      <div class="sheet-actions"><button id="image-share-send" class="btn btn-primary" type="button" disabled>Bagikan gambar</button></div>
+    </dialog>
     <div class="toast" id="toast" role="status" hidden></div>
   </body>
 </html>
