@@ -1,31 +1,25 @@
 # CASN Info
 
-Web pencarian formasi CASN 2026 untuk GitHub Pages. Dibangun dengan HTML, CSS, dan JavaScript tanpa dependensi.
+Portal pencarian formasi CASN independen pada https://savemeours.github.io/casn-info/.
 
-## Fitur
+## UX/UI versi 2
 
-- Filter jenjang, jurusan multi-pilih, instansi, jenis formasi, kata kunci, dan favorit.
-- Urutkan berdasarkan kuota, estimasi penghasilan, atau nama jabatan.
-- Detail pendidikan, penempatan, usia, deskripsi, serta persyaratan.
-- Simpan favorit dan tema terang/gelap di browser.
-- Ekspor seluruh hasil filter ke CSV; cetak/PDF hingga 1.000 hasil.
-- Filter dapat dibagikan melalui URL.
-- Layout responsif dengan tabel yang dapat digeser di ponsel.
+Pembuka navy, pencarian utama, filter samping pada desktop dan disclosure pada ponsel, kartu formasi dengan kuota/penghasilan/kualifikasi, serta detail modal. Tema terang/gelap dan favorit lokal dipertahankan.
 
-## Publikasi
+Filter mendukung jenjang, jurusan multi-pilih, semua jurusan, instansi, jenis, kata kunci, dan favorit. Hasil dapat diurutkan, dipaginasi, diekspor CSV, atau dicetak/PDF (maksimal 1.000 hasil). Filter tersimpan dalam URL.
 
-GitHub Settings → Pages → Deploy from a branch → main / (root).
+## Data
 
-## Sumber data dan batasan
+Bukan situs resmi BKN. Snapshot berasal dari https://sscasn2026.debrians.dev/ dan belum diverifikasi langsung ke BKN. Waktu/cakupan ditampilkan di Tentang data. Formasi tanpa kualifikasi pendidikan tidak tercakup. Tidak ada sinkronisasi otomatis atau jaminan status pendaftaran.
 
-Portal independen, bukan situs resmi BKN. Dataset merupakan salinan informasi publik pada situs referensi https://sscasn2026.debrians.dev/. Klaim sumber BKN dari situs referensi belum diverifikasi langsung. Selalu periksa https://sscasn.bkn.go.id/ dan pengumuman resmi instansi sebelum mendaftar. Snapshot memiliki waktu pengambilan; tidak ada sinkronisasi otomatis atau jaminan pendaftaran sedang dibuka.
+Periksa https://sscasn.bkn.go.id/ dan pengumuman instansi sebelum mendaftar. Situs tidak meminta NIK, dokumen, atau kredensial SSCASN. Favorit dan tema disimpan pada localStorage perangkat pengguna.
 
-`data.json` menyimpan kolom pada `fields`, kamus string pada `strings`, dan rekaman pada `rows`. Angka, boolean, serta daftar pendidikan/persyaratan dipertahankan; kolom teks menggunakan indeks kamus agar unduhan lebih kecil. Cakupan dan waktu sumber ditampilkan di tombol Tentang data. Formasi tanpa kualifikasi pendidikan dapat tidak tercakup.
+`data.json` memuat `fields`, kamus `strings`, dan rekaman `rows`; teks disimpan sebagai indeks kamus untuk mengurangi ukuran tanpa menggandakan teks persyaratan.
 
-Favorit dan tema hanya disimpan pada localStorage. Tidak ada login, pengumpulan NIK, kredensial, analitik, atau unggahan dokumen.
+## Menjalankan dan menerbitkan
 
-## Pengembangan
+HTML, CSS, JavaScript tanpa dependensi. Jalankan server statis seperti `python -m http.server 8080` dari root. Periksa sintaks menggunakan `node --check app.js`.
 
-Jalankan server statis dari folder ini, misalnya `python -m http.server 8080`, lalu buka http://localhost:8080. `node --check app.js` memeriksa sintaks JavaScript.
+GitHub Pages: main, direktori root. Perubahan pada main diterbitkan oleh workflow Pages bawaan. Riwayat commit menyimpan versi sebelumnya.
 
-Desain diimplementasikan ulang berdasarkan susunan dan fungsi referensi; kode aplikasi ditulis khusus untuk proyek ini.
+Arah desain: [DESIGN.md](DESIGN.md). Bukti pengujian dan batasannya: [QA.md](QA.md).

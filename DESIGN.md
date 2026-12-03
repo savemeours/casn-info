@@ -1,7 +1,18 @@
-# Arah antarmuka
+# CASN Info: arah UX/UI versi 2
 
-Pencarian formasi padat dengan permukaan netral, tabel yang mudah dipindai, serta warna cokelat terbatas untuk porsi kuota instansi. Mengikuti susunan referensi: header ringkas, judul dan total data, distribusi instansi, filter, tabel, dan pagination.
+Portal pencarian karier untuk calon pelamar CASN. Tugas utama: mencari, mempersempit berdasarkan pendidikan, memeriksa rincian, menyimpan kandidat formasi, lalu memverifikasi pada sumber resmi.
 
-Segoe UI mengikuti karakter referensi dan font antarmuka sistem tanpa unduhan font. Panel memisahkan kelompok pekerjaan, bukan dekorasi. Angka memakai tabular numerals untuk perbandingan. Tema gelap mempertahankan hierarki yang sama. Tidak memakai aset gambar atau logo yang disalin.
+Arah terpilih: pencarian karier dengan header navy, aksen teal, filter samping, dan daftar kartu informatif. ENERGY 2 / RHYTHM 2 / MOTION 1. Alternatif tabel administratif terlalu padat untuk penggunaan ponsel; alternatif landing promosi menunda akses ke formasi.
 
-Ponsel: susunan vertikal, distribusi instansi tanpa bar horizontal, filter dua kolom pada bagian lanjutan, tabel dapat digeser. Perbedaan yang disengaja: keterangan portal independen dan waktu snapshot menggantikan klaim data langsung/sinkronisasi BKN. Ekspor CSV dan cetak PDF tidak membutuhkan pustaka eksternal; favorit tersimpan lokal.
+- Navy pada pembuka membedakan orientasi awal dari area kerja tanpa efek latar atau ilustrasi.
+- Teal dipakai untuk seleksi, kualifikasi yang cocok, dan aksi hasil agar status mudah dipahami.
+- Segoe UI menggunakan font sistem yang familiar, dengan hierarki lebih jelas dan angka tabular untuk kuota.
+- Kolom pencarian ditempatkan sebelum ringkasan; distribusi instansi dipindah ke bawah supaya pencarian segera tersedia.
+- Sidebar mengelompokkan jenjang, jurusan, instansi, dan jenis formasi. Di ponsel menjadi disclosure bawaan yang dapat dibuka dan ditutup; tetap satu sumber DOM.
+- Kartu memisahkan identitas jabatan, penempatan, kualifikasi, kuota, penghasilan, dan detail. Teks penempatan panjang membungkus, tidak dipotong permanen.
+- Kualifikasi cocok ditampilkan terlebih dahulu; daftar lengkap tersedia di detail dan cetak.
+- Tidak menggunakan gambar, avatar, logo instansi, klaim status buka, atau metrik tanpa sumber.
+- Theme dan favorit memakai kunci penyimpanan lama agar preferensi pengguna bertahan.
+- Transisi hanya pada hover/active, indikator muat dibatasi lima putaran, reduced motion dihormati.
+
+Data dan tautan sumber dipertahankan. Versi ini tidak menambahkan sinkronisasi atau mengubah klaim sumber data.
