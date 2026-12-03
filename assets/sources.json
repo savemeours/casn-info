@@ -85,6 +85,7 @@
   "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
     "domain": "bkkbn.go.id",
     "label": "BKKBN",
+    "adaptation": "Lambang di sisi kiri dipisahkan dari tulisan untuk tampilan ikon kecil; warna dan rasio lambang dipertahankan.",
     "file": "assets/bkkbn.png",
     "source": "https://www-api.kemendukbangga.go.id/storage/app/logo/40847d55-9175-45c1-92f8-ce10cbb0cb7c/23dbc46f-4785-4ac6-8ed7-84f2d49fd058.png"
   },
