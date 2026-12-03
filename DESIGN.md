@@ -1,5 +1,14 @@
 # CASN Info: arah desain versi 3
 
+## Penyempurnaan logo instansi
+
+- Arah: direktori formasi yang ringkas, dengan identitas instansi sebagai penanda sebelum jabatan. ENERGY 1 / RHYTHM 1 / MOTION 1.
+- Logo diletakkan di bidang putih 48 px agar warna lambang terjaga pada kedua tema; rasio gambar dipertahankan dengan object-fit: contain.
+- Nama instansi berada di atas jabatan; jarak 14 px memisahkan lambang dari teks, sedangkan jarak 12 px memisahkan penempatan dan kualifikasi.
+- Nama panjang membungkus di kolom fleksibel yang dapat mengecil, termasuk Kemendukbangga/BKKBN. Nomor urut distribusi diganti logo karena identitas lebih berguna untuk pemindaian daftar.
+- Aset disimpan lokal, tanpa permintaan eksternal saat halaman memuat logo. Sumber dicatat pada assets/sources.json; sebagian merupakan ikon situs resmi dari cache favicon Google, sebagian diunduh langsung dari situs resmi.
+- Teks inisial menjadi cadangan jika aset gagal dimuat; logo dekoratif memiliki alt kosong karena nama instansi sudah ditampilkan bersebelahan.
+
 Tugas utama pengguna: mencari formasi, mempersempit berdasarkan pendidikan, memeriksa detail, menyimpan kandidat, lalu memverifikasi di SSCASN BKN.
 
 ## Token

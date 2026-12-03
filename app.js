@@ -4,12 +4,44 @@ const SSCASN_URL = 'https://sscasn.bkn.go.id/';
 const STORAGE = { saved: 'casn-info-saved', theme: 'casn-info-theme' };
 const LEVEL_ORDER = ['S-3', 'S-2', 'Spesialis', 'Profesi', 'S-1', 'D-IV', 'D-III', 'SLTA', 'Lainnya'];
 const COLLAPSED_AGENCIES = 6;
+const AGENCY_IDENTITIES = {
+  'Badan Gizi Nasional': ['bgn', 'BGN'],
+  'Badan Intelijen Negara': ['bin', 'BIN'],
+  'Badan Pemeriksa Keuangan': ['bpk', 'BPK'],
+  'Badan Pengawasan Keuangan dan Pembangunan': ['bpkp', 'BPKP'],
+  'Badan Pusat Statistik': ['bps', 'BPS'],
+  'Badan Siber dan Sandi Negara': ['bssn', 'BSSN'],
+  'Kejaksaan Republik Indonesia': ['kejaksaan', 'Kejaksaan'],
+  'Kementerian Agama': ['kemenag', 'Kemenag'],
+  'Kementerian Hak Asasi Manusia': ['kemenham', 'KemenHAM'],
+  'Kementerian Hukum': ['kemenkum', 'Kemenkum'],
+  'Kementerian Imigrasi dan Pemasyarakatan': ['kemenimipas', 'Kemenimipas'],
+  'Kementerian Kehutanan': ['kehutanan', 'Kemenhut'],
+  'Kementerian Kelautan dan Perikanan': ['kkp', 'KKP'],
+  'Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional': ['bkkbn', 'Kemendukbangga / BKKBN'],
+  'Kementerian Kesehatan': ['kemkes', 'Kemenkes'],
+  'Kementerian Keuangan': ['kemenkeu', 'Kemenkeu'],
+  'Kementerian Koperasi': ['kop', 'Kemenkop'],
+  'Kementerian Luar Negeri': ['kemlu', 'Kemlu'],
+  'Kementerian Pendidikan Dasar dan Menengah': ['kemendikdasmen', 'Kemendikdasmen'],
+  'Kementerian Pertanian': ['pertanian', 'Kementan'],
+  'Kepolisian Negara': ['polri', 'Polri'],
+  'Mahkamah Agung RI': ['mahkamahagung', 'MA']
+};
 
 const $ = id => document.getElementById(id);
 const num = n => Number(n || 0).toLocaleString('id-ID');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const title = s => String(s || '').toLowerCase().replace(/(^|[\s/(])\p{L}/gu, c => c.toUpperCase());
 const rupiah = n => 'Rp' + num(n);
+function agencyLogo(name) {
+  const identity = AGENCY_IDENTITIES[name];
+  const initials = identity?.[1] || name.split(' ').map(x => x[0]).slice(0, 3).join('');
+  return `<span class="agency-logo" aria-hidden="true"><span class="logo-fallback">${esc(initials.slice(0, 4))}</span>${identity ? `<img src="./assets/${identity[0]}.png" alt="" width="40" height="40" loading="lazy" decoding="async">` : ''}</span>`;
+}
+document.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement && event.target.closest('.agency-logo')) event.target.remove();
+}, true);
 const salary = r => {
   if (!r.gaji_min && !r.gaji_max) return 'Tidak dicantumkan';
   const low = r.gaji_min && r.gaji_min !== r.gaji_max ? rupiah(r.gaji_min) + ' - ' : '';
@@ -173,7 +205,7 @@ function renderAgencies() {
   const list = expanded ? agencies : agencies.slice(0, COLLAPSED_AGENCIES);
   $('agency-list').innerHTML = list.length ? list.map((a, i) => `
     <button class="agency-row" type="button" data-agency="${esc(a.name)}" aria-pressed="${state.agency === a.name}">
-      <span class="agency-name"><span class="rank">${i + 1}</span>${esc(a.name)}</span>
+      <span class="agency-name">${agencyLogo(a.name)}<span class="agency-label">${esc(a.name)}</span></span>
       <span class="bar" aria-hidden="true"><i style="width:${(a.quota / max * 100).toFixed(1)}%"></i></span>
       <span class="num n1">${num(a.count)}</span>
       <span class="num n2">${num(a.quota)}<small>${(total ? a.quota / total * 100 : 0).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%</small></span>
@@ -196,8 +228,7 @@ function jobCard(r, all) {
   return `<article class="job">
     <div class="job-quota"><strong>${num(r.jumlah)}</strong><span>kuota</span></div>
     <div class="job-main">
-      <h3><button type="button" class="job-title" data-id="${esc(r.id)}">${esc(r.nama_jabatan)}</button></h3>
-      <p class="job-agency">${esc(r.instansi)}</p>
+      <div class="job-heading">${agencyLogo(r.instansi)}<div class="job-heading-text"><p class="job-agency">${esc(r.instansi)}</p><h3><button type="button" class="job-title" data-id="${esc(r.id)}">${esc(r.nama_jabatan)}</button></h3></div></div>
       <p class="job-place">${esc(r.lokasi_formasi || 'Penempatan tidak dicantumkan')}</p>
       <div class="tags" aria-label="Kualifikasi pendidikan"><span class="tag kind">${esc(title(r.jenis_formasi))}</span>${tags}${more}</div>
     </div>
@@ -363,7 +394,7 @@ function details(r) {
   activeRow = r;
   $('detail-kind').textContent = 'Detail formasi, ' + title(r.jenis_formasi);
   $('detail-title').textContent = r.nama_jabatan;
-  $('detail-sub').textContent = r.instansi + ' (' + r.jabatan_kode + ')';
+  $('detail-sub').innerHTML = `<span class="detail-agency">${agencyLogo(r.instansi)}<span>${esc(r.instansi)}<small>Kode formasi: ${esc(r.jabatan_kode)}</small></span></span>`;
   const flags = [r.is_disabilitas ? 'Untuk penyandang disabilitas' : '', r.is_butuh_str ? 'Membutuhkan STR' : ''].filter(Boolean);
   $('detail-content').innerHTML = `
     <dl class="facts">
