@@ -1,4 +1,20 @@
-# Pemeriksaan versi 5 · 3 Desember 2026
+# Pemeriksaan versi 6 · 3 Desember 2026
+
+## Perbaikan UX/UI direktori
+
+Pengujian lokal dengan Chromium 158 dan Playwright. Screenshot halaman utama diperiksa pada 390×900 dan 1440×900, tema terang/gelap, serta panel detail ponsel 390×844.
+
+- Lebar 320, 360, 390, 720, 721, 860, 1000, 1001, 1180, 1440 px: tidak ada page-level overflow. Kartu pertama berada sekitar y403 pada lebar 390 px, y443 pada 320 px; jauh lebih cepat daripada pembuka versi sebelumnya.
+- SLTA menghasilkan 1.562 formasi; simpan pencarian dari menu Alat, panggil kembali dari dialog, dan penutupan dialog bekerja. Favorit dari navigasi ponsel serta tombol Formasi mempertahankan filter lain.
+- Pilihan perbandingan dibatasi tiga; tabel membuka empat kolom termasuk kriteria, dan Escape menutupnya. Pemindahan filter saat berpindah dari ponsel ke 1001 px menutup dialog serta memulihkan rail.
+- Menu Alat diuji dengan Enter/Escape. Fokus kembali ke trigger setelah menu/dialog ditutup, termasuk dialog pencarian pada ponsel.
+- Filter kuota 2.600 menghasilkan satu formasi. Tautan pencarian memuat nilai filter; tautan langsung membuka detail yang sama. Kata kunci tidak ditemukan menampilkan empty state dan reset memulihkan hasil.
+- Ekspor CSV dari menu menghasilkan CASN-Info-Formasi.csv. Nama instansi terpanjang tidak menyebabkan overflow. Kegagalan HTTP 503 menampilkan error/retry, kemudian pulih setelah data tersedia.
+- Tidak ada page error pada alur utama. `node --check app.js` dan `git diff --check` lolos.
+
+Batas verifikasi: perangkat fisik, keyboard virtual, pembaca layar, native share sheet, dan printer belum diuji. Lebar viewport tidak dianggap bukti perilaku seluruh perangkat.
+
+## Riwayat pengujian versi 5
 
 ## Verifikasi pembaruan ruang kerja
 

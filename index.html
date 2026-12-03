@@ -1,213 +1,582 @@
 <!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Cari formasi CASN 2026 berdasarkan pendidikan, jurusan, instansi, dan lokasi. Bandingkan kualifikasi, simpan pilihan, lalu periksa di SSCASN BKN.">
-<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
-<title>CASN Info 2026 | Cari formasi CASN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=5-workspace">
-<script defer src="app.js?v=5-workspace"></script>
-</head>
-<body>
-<a class="skip" href="#query">Langsung ke pencarian</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Cari formasi CASN 2026 berdasarkan pendidikan, jurusan, instansi, dan lokasi. Bandingkan kualifikasi, simpan pilihan, lalu periksa di SSCASN BKN."
+    />
+    <meta
+      name="theme-color"
+      content="#F4F6FA"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0B1220"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>CASN Info 2026 | Cari formasi CASN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css?v=6-directory" />
+    <script defer src="app.js?v=6-directory"></script>
+  </head>
+  <body>
+    <a class="skip" href="#query">Langsung ke pencarian</a>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="./" aria-label="CASN Info 2026, beranda"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CASN <b>Info</b></span><span class="brand-year">2026</span></a>
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="#explore">Formasi</a>
-      <a href="#institutions">Instansi</a>
-      <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN BKN</a>
-    </nav>
-    <div class="topbar-actions">
-      <button id="source" class="btn btn-ghost btn-sm" type="button"><span class="desktop-label">Tentang data</span><span class="mobile-label">Data</span></button>
-      <button id="theme" class="btn btn-ghost btn-sm" type="button" aria-label="Ganti tema gelap atau terang">Tema gelap</button>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="intro" aria-labelledby="title">
-    <div class="wrap intro-inner">
-      <div class="intro-copy">
-        <p class="intro-eyebrow">Rencanakan pilihan formasi</p>
-        <h1 id="title">Temukan formasi.<br>Bandingkan pilihanmu.</h1>
-        <p>Cari sesuai pendidikan dan penempatan, simpan pencarian, lalu bandingkan hingga tiga formasi sebelum memeriksa syarat resmi.</p>
-      </div>
-      <div class="searchbox">
-        <label for="query" class="searchbox-label">Jabatan, lokasi, instansi, atau kode formasi</label>
-        <div class="searchbox-row">
-          <div class="search-input">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="query" type="search" placeholder="Contoh: Guru Samarinda" autocomplete="off">
-            <kbd aria-hidden="true">Ctrl K</kbd>
-          </div>
-          <a class="btn btn-primary" href="#explore">Lihat hasil</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./" aria-label="CASN Info 2026, beranda"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CASN <b>Info</b></span
+          ><span class="brand-year">2026</span></a
+        >
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="#explore">Formasi</a>
+          <a href="#institutions">Instansi</a>
+          <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener"
+            >SSCASN BKN</a
+          >
+        </nav>
+        <div class="topbar-actions">
+          <button id="source" class="btn btn-ghost btn-sm" type="button">
+            <span class="desktop-label">Tentang data</span
+            ><span class="mobile-label">Data</span>
+          </button>
+          <button
+            id="theme"
+            class="btn btn-ghost btn-sm"
+            type="button"
+            aria-label="Ganti tema gelap atau terang"
+          >
+            Tema gelap
+          </button>
         </div>
       </div>
-      <dl class="stats" aria-label="Ringkasan hasil sesuai filter">
-        <div><dt>Formasi</dt><dd id="total">...</dd></div>
-        <div><dt>Total kuota</dt><dd id="quota">...</dd></div>
-        <div><dt>Instansi</dt><dd id="agencies">...</dd></div>
-        <div class="stats-date"><dt>Data tersimpan per</dt><dd><time id="date">Memuat...</time></dd></div>
-      </dl>
-    </div>
-  </section>
+    </header>
 
-  <section class="wrap search-library" aria-label="Pencarian tersimpan">
-    <div class="library-heading"><div><h2>Pencarianmu</h2><p>Simpan kombinasi filter untuk dipakai kembali di perangkat ini.</p></div><button id="save-search-open" class="btn btn-outline btn-sm" type="button">Simpan pencarian</button></div>
-    <form id="save-search-form" hidden><label for="search-name">Nama pencarian</label><div class="search-name-row"><input id="search-name" maxlength="60" required placeholder="Contoh: SLTA di Cirebon"><button class="btn btn-primary" type="submit">Simpan</button><button id="save-search-cancel" class="btn btn-ghost" type="button">Batal</button></div></form>
-    <div id="search-library-list" class="search-library-list"></div>
-  </section>
-
-  <div class="wrap workspace" id="explore">
-    <div class="mobile-workspace-tools"><button id="open-filters" class="btn btn-outline" type="button">Filter <span id="mobile-filter-count" class="badge">0</span></button><button id="mobile-share" class="btn btn-outline" type="button">Bagikan pencarian</button></div>
-    <div id="rail-home">
-    <aside class="rail" aria-label="Filter formasi">
-      <details id="filter-disclosure" open>
-        <summary class="rail-toggle"><span>Filter</span><span id="filter-count" class="badge" hidden>0</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div id="filters" class="rail-body">
-          <div class="rail-head"><h2>Filter formasi</h2><button id="reset" class="btn btn-link" type="button">Reset</button></div>
-
-          <fieldset class="field">
-            <legend>Jenjang pendidikan</legend>
-            <div id="levels" class="levels"></div>
-          </fieldset>
-
-          <div class="field major-field">
-            <label for="major">Jurusan atau program studi</label>
-            <input id="major" type="search" placeholder="Cari jurusan" autocomplete="off" aria-controls="major-options" aria-expanded="false">
-            <div id="major-options" class="options" hidden></div>
-            <div id="selected-majors" class="chips"></div>
-            <label class="check"><input type="checkbox" id="all-majors"><span>Sertakan formasi semua jurusan</span></label>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div class="wrap intro-inner">
+          <div class="intro-copy">
+            <h1 id="title">Cari formasi CASN</h1>
+            <p>Temukan pilihan sesuai pendidikan dan lokasi penempatanmu.</p>
           </div>
-
-          <div class="field">
-            <label for="agency">Instansi</label>
-            <select id="agency"><option value="">Semua instansi</option></select>
+          <div class="searchbox">
+            <label for="query" class="searchbox-label"
+              >Jabatan, lokasi, instansi, atau kode formasi</label
+            >
+            <div class="searchbox-row">
+              <div class="search-input">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  id="query"
+                  type="search"
+                  placeholder="Jabatan atau lokasi"
+                  autocomplete="off"
+                />
+                <kbd aria-hidden="true">Ctrl K</kbd>
+              </div>
+              <a class="btn btn-primary" href="#explore">Cari formasi</a>
+            </div>
           </div>
-
-          <div class="field">
-            <label for="type">Jenis formasi</label>
-            <select id="type"><option value="">Semua jenis</option></select>
-          </div>
-          <div class="field"><label for="location">Kata kunci penempatan</label><input id="location" type="search" placeholder="Kota, provinsi, atau unit kerja" autocomplete="off"></div>
-          <div class="field"><label for="minQuota">Kuota minimum</label><input id="minQuota" type="number" min="0" step="1" placeholder="Tanpa batas minimum"></div>
-          <div class="field"><label for="minSalary">Penghasilan maksimum setidaknya</label><input id="minSalary" type="number" min="0" step="100000" placeholder="Contoh: 5000000"><small>Memfilter nilai penghasilan tertinggi yang tercantum, bukan gaji pasti.</small></div>
+          <dl class="stats" aria-label="Ringkasan hasil sesuai filter">
+            <div>
+              <dt>Formasi</dt>
+              <dd id="total">...</dd>
+            </div>
+            <div>
+              <dt>Total kuota</dt>
+              <dd id="quota">...</dd>
+            </div>
+            <div>
+              <dt>Instansi</dt>
+              <dd id="agencies">...</dd>
+            </div>
+            <div class="stats-date">
+              <dt>Salinan data</dt>
+              <dd><time id="date">Memuat...</time></dd>
+            </div>
+          </dl>
         </div>
-      </details>
+      </section>
+
+      <div class="wrap workspace" id="explore">
+        <div id="rail-home">
+          <aside class="rail" aria-label="Filter formasi">
+            <details id="filter-disclosure" open>
+              <summary class="rail-toggle">
+                <span>Filter</span
+                ><span id="filter-count" class="badge" hidden>0</span
+                ><svg
+                  class="icon chevron"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div id="filters" class="rail-body">
+                <div class="rail-head">
+                  <h2>Filter formasi</h2>
+                  <button id="reset" class="btn btn-link" type="button">
+                    Reset
+                  </button>
+                </div>
+
+                <fieldset class="field">
+                  <legend>Jenjang pendidikan</legend>
+                  <div id="levels" class="levels"></div>
+                </fieldset>
+
+                <div class="field major-field">
+                  <label for="major">Jurusan atau program studi</label>
+                  <input
+                    id="major"
+                    type="search"
+                    placeholder="Cari jurusan"
+                    autocomplete="off"
+                    aria-controls="major-options"
+                    aria-expanded="false"
+                  />
+                  <div id="major-options" class="options" hidden></div>
+                  <div id="selected-majors" class="chips"></div>
+                  <label class="check"
+                    ><input type="checkbox" id="all-majors" /><span
+                      >Sertakan formasi semua jurusan</span
+                    ></label
+                  >
+                </div>
+
+                <div class="field">
+                  <label for="agency">Instansi</label>
+                  <select id="agency">
+                    <option value="">Semua instansi</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="type">Jenis formasi</label>
+                  <select id="type">
+                    <option value="">Semua jenis</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="location">Kata kunci penempatan</label
+                  ><input
+                    id="location"
+                    type="search"
+                    placeholder="Kota, provinsi, atau unit kerja"
+                    autocomplete="off"
+                  />
+                </div>
+                <details class="advanced-filters">
+                  <summary>Kuota dan penghasilan</summary>
+                  <div class="advanced-fields">
+                    <div class="field">
+                      <label for="minQuota">Kuota minimum</label
+                      ><input
+                        id="minQuota"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="Tanpa batas minimum"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="minSalary"
+                        >Batas estimasi penghasilan (Rp)</label
+                      ><input
+                        id="minSalary"
+                        type="number"
+                        min="0"
+                        step="100000"
+                        placeholder="Contoh: 5000000"
+                      /><small
+                        >Menampilkan formasi yang batas atas penghasilannya
+                        mencapai nilai ini. Bukan jaminan gaji.</small
+                      >
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </aside>
+        </div>
+
+        <section class="results" aria-label="Hasil pencarian">
+          <div class="results-bar">
+            <div class="results-title">
+              <h2 id="results-heading">Semua formasi</h2>
+              <p id="result-count" role="status" aria-live="polite">
+                Memuat data formasi...
+              </p>
+            </div>
+            <div class="results-tools">
+              <button
+                id="open-filters"
+                class="btn btn-outline mobile-filter-button"
+                type="button"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16M7 12h10M10 17h4" /></svg
+                >Filter
+                <span id="mobile-filter-count" class="badge" hidden>0</span>
+              </button>
+              <div class="tool">
+                <label for="sort">Urutkan</label>
+                <select id="sort">
+                  <option value="quota">Kuota terbanyak</option>
+                  <option value="salary">Penghasilan tertinggi</option>
+                  <option value="name">Nama jabatan A-Z</option>
+                </select>
+              </div>
+              <button
+                id="saved"
+                class="btn btn-outline btn-sm"
+                type="button"
+                aria-pressed="false"
+              >
+                Tersimpan <span id="saved-count" class="badge">0</span>
+              </button>
+              <button
+                id="searches-open"
+                class="btn btn-ghost btn-sm"
+                type="button"
+              >
+                Pencarian tersimpan
+              </button>
+              <details id="results-menu" class="action-menu">
+                <summary class="btn btn-outline btn-sm">
+                  Alat
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m8 10 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div class="action-menu-panel">
+                  <button id="searches-menu" type="button">
+                    Buka pencarian tersimpan</button
+                  ><button id="save-current-search" type="button">
+                    Simpan pencarian ini</button
+                  ><button id="share-search" type="button">
+                    Bagikan pencarian</button
+                  ><button id="export" type="button" disabled>Unduh CSV</button
+                  ><button id="print" type="button" disabled>
+                    Cetak atau PDF
+                  </button>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div
+            id="active"
+            class="chips active-filters"
+            aria-label="Filter aktif"
+          ></div>
+
+          <div id="error" class="state" hidden>
+            <h3>Data belum dapat dimuat</h3>
+            <p>
+              Periksa koneksi internet, lalu muat ulang. Pilihan filtermu tetap
+              tersimpan.
+            </p>
+            <button id="retry" class="btn btn-primary" type="button">
+              Muat ulang data
+            </button>
+          </div>
+
+          <div id="rows" class="job-list" aria-busy="true"></div>
+
+          <div class="pager">
+            <span id="range">Menyiapkan hasil...</span>
+            <div class="pager-controls">
+              <label for="size">Per halaman</label>
+              <select id="size">
+                <option>20</option>
+                <option>50</option>
+                <option>100</option>
+              </select>
+              <button
+                id="prev"
+                class="btn btn-outline btn-sm"
+                type="button"
+                aria-label="Halaman sebelumnya"
+                disabled
+              >
+                Sebelumnya
+              </button>
+              <span id="page" class="pager-page">1 / 1</span>
+              <button
+                id="next"
+                class="btn btn-outline btn-sm"
+                type="button"
+                aria-label="Halaman berikutnya"
+                disabled
+              >
+                Berikutnya
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="wrap agency-section"
+        id="institutions"
+        aria-labelledby="agency-title"
+      >
+        <div class="section-head">
+          <div>
+            <h2 id="agency-title">Formasi berdasarkan instansi</h2>
+            <p>
+              Pilih instansi untuk mempersempit daftar formasi. Angka mengikuti
+              filter yang aktif.
+            </p>
+          </div>
+          <span id="agency-count" class="summary">Memuat...</span>
+        </div>
+        <div class="agency-panel">
+          <div class="agency-head" aria-hidden="true">
+            <span>Instansi</span><span>Porsi kuota</span><span>Formasi</span
+            ><span>Kuota</span>
+          </div>
+          <div id="agency-list"></div>
+          <button
+            class="btn btn-link agency-more"
+            id="more"
+            type="button"
+            hidden
+          >
+            Tampilkan semua instansi
+          </button>
+        </div>
+      </section>
+
+      <section class="wrap verify" aria-labelledby="verify-title">
+        <div class="verify-box">
+          <div>
+            <h2 id="verify-title">
+              Periksa lagi di SSCASN BKN sebelum mendaftar
+            </h2>
+            <p>
+              CASN Info adalah portal independen, bukan situs resmi BKN. Data
+              berupa salinan tersimpan dan belum diverifikasi langsung ke BKN.
+              Jadwal, status pendaftaran, dan syarat lengkap hanya berlaku
+              sesuai pengumuman resmi.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://sscasn.bkn.go.id/"
+            target="_blank"
+            rel="noopener"
+            >Buka SSCASN BKN</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="./" aria-label="CASN Info 2026, beranda"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CASN <b>Info</b></span
+          ><span class="brand-year">2026</span></a
+        >
+        <p>
+          Portal pencarian formasi CASN independen. Situs ini tidak meminta NIK,
+          dokumen, atau kata sandi SSCASN.
+        </p>
+        <a
+          class="footer-link"
+          href="https://sscasn.bkn.go.id/"
+          target="_blank"
+          rel="noopener"
+          >SSCASN BKN</a
+        >
+      </div>
+    </footer>
+
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="sheet-head">
+        <div class="sheet-heading">
+          <p class="sheet-kind" id="detail-kind">Detail formasi</p>
+          <h2 id="detail-title"></h2>
+          <p id="detail-sub"></p>
+        </div>
+        <button
+          id="close"
+          class="btn btn-ghost btn-sm"
+          type="button"
+          aria-label="Tutup detail"
+        >
+          Tutup
+        </button>
+      </div>
+      <div id="detail-content" class="sheet-body"></div>
+      <div class="sheet-actions">
+        <button id="bookmark" class="btn btn-outline" type="button">
+          Simpan formasi
+        </button>
+        <button id="detail-compare" class="btn btn-outline" type="button">
+          Bandingkan
+        </button>
+        <a
+          class="btn btn-primary"
+          href="https://sscasn.bkn.go.id/"
+          target="_blank"
+          rel="noopener"
+          >Buka SSCASN BKN</a
+        >
+      </div>
+      <div class="detail-utilities">
+        <button id="copy" class="btn btn-link" type="button">
+          Salin ringkasan</button
+        ><button id="detail-share" class="btn btn-link" type="button">
+          Bagikan formasi
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="filter-dialog"
+      aria-labelledby="filter-dialog-title"
+      class="filter-dialog"
+    >
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-kind">Persempit pilihan</p>
+          <h2 id="filter-dialog-title">Filter formasi</h2>
+        </div>
+        <button id="close-filters" class="btn btn-ghost" type="button">
+          Tutup
+        </button>
+      </div>
+      <div id="filter-dialog-body" class="filter-dialog-body"></div>
+      <div class="sheet-actions">
+        <button id="apply-filters" class="btn btn-primary" type="button">
+          Lihat hasil
+        </button>
+      </div>
+    </dialog>
+
+    <aside
+      id="compare-tray"
+      class="compare-tray"
+      aria-label="Pilihan perbandingan"
+      hidden
+    >
+      <div>
+        <strong id="compare-summary">0 formasi dipilih</strong
+        ><span>Maksimal 3 formasi</span>
+      </div>
+      <div class="compare-tray-actions">
+        <button id="compare-clear" class="btn btn-ghost btn-sm" type="button">
+          Kosongkan</button
+        ><button id="compare-open" class="btn btn-primary" type="button">
+          Lihat perbandingan
+        </button>
+      </div>
     </aside>
-    </div>
-
-    <section class="results" aria-label="Hasil pencarian">
-      <div class="results-bar">
-        <div class="results-title">
-          <h2>Daftar formasi</h2>
-          <p id="result-count" role="status" aria-live="polite">Memuat data formasi...</p>
+    <dialog
+      id="compare-dialog"
+      class="compare-dialog"
+      aria-labelledby="compare-title"
+    >
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-kind">Pilihanmu, berdampingan</p>
+          <h2 id="compare-title">Bandingkan formasi</h2>
+          <p>Periksa kualifikasi dan penempatan, bukan hanya kuota.</p>
         </div>
-        <div class="results-tools">
-          <div class="tool">
-            <label for="sort">Urutkan</label>
-            <select id="sort">
-              <option value="quota">Kuota terbanyak</option>
-              <option value="salary">Penghasilan tertinggi</option>
-              <option value="name">Nama jabatan A-Z</option>
-            </select>
+        <button id="compare-close" class="btn btn-ghost" type="button">
+          Tutup
+        </button>
+      </div>
+      <p class="comparison-hint">
+        Geser tabel ke samping untuk melihat pilihan lain.
+      </p>
+      <div
+        id="compare-content"
+        class="comparison-body"
+        tabindex="0"
+        aria-label="Tabel perbandingan, dapat digulir"
+      ></div>
+      <p class="compare-notice">
+        Data salinan, bukan status pendaftaran langsung. Penghasilan berupa
+        estimasi dalam data sumber. Verifikasi di SSCASN BKN.
+      </p>
+    </dialog>
+    <dialog
+      id="searches-dialog"
+      class="searches-dialog"
+      aria-labelledby="searches-title"
+    >
+      <div class="sheet-head">
+        <div>
+          <h2 id="searches-title">Pencarian tersimpan</h2>
+          <p>Gunakan kembali kombinasi filter pada perangkat ini.</p>
+        </div>
+        <button id="searches-close" class="btn btn-ghost" type="button">
+          Tutup
+        </button>
+      </div>
+      <div class="sheet-body">
+        <button id="save-search-open" class="btn btn-outline" type="button">
+          Simpan pencarian saat ini
+        </button>
+        <form id="save-search-form" hidden>
+          <label for="search-name">Nama pencarian</label>
+          <div class="search-name-row">
+            <input
+              id="search-name"
+              maxlength="60"
+              required
+              placeholder="Contoh: SLTA di Cirebon"
+            /><button class="btn btn-primary" type="submit">Simpan</button
+            ><button
+              id="save-search-cancel"
+              class="btn btn-ghost"
+              type="button"
+            >
+              Batal
+            </button>
           </div>
-          <button id="saved" class="btn btn-outline btn-sm" type="button" aria-pressed="false">Tersimpan <span id="saved-count" class="badge">0</span></button>
-          <button id="export" class="btn btn-outline btn-sm" type="button" disabled>Ekspor CSV</button>
-          <button id="print" class="btn btn-outline btn-sm" type="button" disabled>Cetak atau PDF</button>
-          <button id="share-search" class="btn btn-outline btn-sm desktop-share" type="button">Bagikan pencarian</button>
-        </div>
+        </form>
+        <div id="search-library-list" class="search-library-list"></div>
       </div>
+    </dialog>
+    <nav class="mobile-nav" aria-label="Navigasi ponsel">
+      <a href="#explore" id="mobile-all" aria-current="page"
+        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4.5 4.5" /></svg
+        ><span>Formasi</span></a
+      ><button id="mobile-saved" type="button" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 4h12v17l-6-4-6 4z" /></svg
+        ><span>Tersimpan <b id="mobile-saved-count">0</b></span></button
+      ><button id="mobile-compare" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h6v14H4zM14 5h6v14h-6z" /></svg
+        ><span>Bandingkan <b id="mobile-compare-count">0</b></span></button
+      ><a href="#institutions"
+        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 9 9-5 9 5M4 10h16M6 11v8m6-8v8m6-8v8M3 20h18" /></svg
+        ><span>Instansi</span></a
+      >
+    </nav>
 
-      <div id="active" class="chips active-filters" aria-label="Filter aktif"></div>
-
-      <div id="error" class="state" hidden>
-        <h3>Data belum dapat dimuat</h3>
-        <p>Periksa koneksi internet, lalu muat ulang. Pilihan filtermu tetap tersimpan.</p>
-        <button id="retry" class="btn btn-primary" type="button">Muat ulang data</button>
-      </div>
-
-      <div id="rows" class="job-list" aria-busy="true"></div>
-
-      <div class="pager">
-        <span id="range">Menyiapkan hasil...</span>
-        <div class="pager-controls">
-          <label for="size">Per halaman</label>
-          <select id="size"><option>20</option><option>50</option><option>100</option></select>
-          <button id="prev" class="btn btn-outline btn-sm" type="button" aria-label="Halaman sebelumnya" disabled>Sebelumnya</button>
-          <span id="page" class="pager-page">1 / 1</span>
-          <button id="next" class="btn btn-outline btn-sm" type="button" aria-label="Halaman berikutnya" disabled>Berikutnya</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section class="wrap agency-section" id="institutions" aria-labelledby="agency-title">
-    <div class="section-head">
-      <div>
-        <h2 id="agency-title">Formasi berdasarkan instansi</h2>
-        <p>Pilih instansi untuk mempersempit daftar formasi. Angka mengikuti filter yang aktif.</p>
-      </div>
-      <span id="agency-count" class="summary">Memuat...</span>
-    </div>
-    <div class="agency-panel">
-      <div class="agency-head" aria-hidden="true"><span>Instansi</span><span>Porsi kuota</span><span>Formasi</span><span>Kuota</span></div>
-      <div id="agency-list"></div>
-      <button class="btn btn-link agency-more" id="more" type="button" hidden>Tampilkan semua instansi</button>
-    </div>
-  </section>
-
-  <section class="wrap verify" aria-labelledby="verify-title">
-    <div class="verify-box">
-      <div>
-        <h2 id="verify-title">Periksa lagi di SSCASN BKN sebelum mendaftar</h2>
-        <p>CASN Info adalah portal independen, bukan situs resmi BKN. Data berupa salinan tersimpan dan belum diverifikasi langsung ke BKN. Jadwal, status pendaftaran, dan syarat lengkap hanya berlaku sesuai pengumuman resmi.</p>
-      </div>
-      <a class="btn btn-primary" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Buka SSCASN BKN</a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <a class="brand" href="./" aria-label="CASN Info 2026, beranda"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CASN <b>Info</b></span><span class="brand-year">2026</span></a>
-    <p>Portal pencarian formasi CASN independen. Situs ini tidak meminta NIK, dokumen, atau kata sandi SSCASN.</p>
-    <a class="footer-link" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN BKN</a>
-  </div>
-</footer>
-
-<dialog id="detail" aria-labelledby="detail-title">
-  <div class="sheet-head">
-    <div class="sheet-heading">
-      <p class="sheet-kind" id="detail-kind">Detail formasi</p>
-      <h2 id="detail-title"></h2>
-      <p id="detail-sub"></p>
-    </div>
-    <button id="close" class="btn btn-ghost btn-sm" type="button" aria-label="Tutup detail">Tutup</button>
-  </div>
-  <div id="detail-content" class="sheet-body"></div>
-  <div class="sheet-actions">
-    <button id="bookmark" class="btn btn-outline" type="button">Simpan formasi</button>
-    <button id="copy" class="btn btn-outline" type="button">Salin ringkasan</button>
-    <button id="detail-compare" class="btn btn-outline" type="button">Bandingkan</button>
-    <button id="detail-share" class="btn btn-outline" type="button">Bagikan formasi</button>
-    <a class="btn btn-primary" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Buka SSCASN BKN</a>
-  </div>
-</dialog>
-
-<dialog id="filter-dialog" aria-labelledby="filter-dialog-title" class="filter-dialog"><div class="sheet-head"><div><p class="sheet-kind">Persempit pilihan</p><h2 id="filter-dialog-title">Filter formasi</h2></div><button id="close-filters" class="btn btn-ghost" type="button">Tutup</button></div><div id="filter-dialog-body" class="filter-dialog-body"></div><div class="sheet-actions"><button id="apply-filters" class="btn btn-primary" type="button">Lihat hasil</button></div></dialog>
-
-<aside id="compare-tray" class="compare-tray" aria-label="Pilihan perbandingan" hidden><div><strong id="compare-summary">0 formasi dipilih</strong><span>Maksimal 3 formasi</span></div><div class="compare-tray-actions"><button id="compare-clear" class="btn btn-ghost btn-sm" type="button">Kosongkan</button><button id="compare-open" class="btn btn-primary" type="button">Lihat perbandingan</button></div></aside>
-<dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-title"><div class="sheet-head"><div><p class="sheet-kind">Pilihanmu, berdampingan</p><h2 id="compare-title">Bandingkan formasi</h2><p>Periksa kualifikasi dan penempatan, bukan hanya kuota.</p></div><button id="compare-close" class="btn btn-ghost" type="button">Tutup</button></div><p class="comparison-hint">Geser tabel ke samping untuk melihat pilihan lain.</p><div id="compare-content" class="comparison-body" tabindex="0" aria-label="Tabel perbandingan, dapat digulir"></div><p class="compare-notice">Data salinan, bukan status pendaftaran langsung. Penghasilan berupa estimasi dalam data sumber. Verifikasi di SSCASN BKN.</p></dialog>
-<nav class="mobile-nav" aria-label="Navigasi ponsel"><a href="#explore">Formasi</a><button id="mobile-saved" type="button" aria-pressed="false">Tersimpan <span id="mobile-saved-count">0</span></button><button id="mobile-compare" type="button">Bandingkan <span id="mobile-compare-count">0</span></button><button id="mobile-filters" type="button">Filter</button></nav>
-
-<div class="toast" id="toast" role="status" hidden></div>
-</body>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
 </html>

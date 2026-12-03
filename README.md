@@ -1,5 +1,11 @@
 # CASN Info 2026
 
+## Tata letak versi 6
+
+Direktori dengan pembuka ringkas dan statistik inline. Desktop menempatkan filter di kiri dan informasi formasi/kuota/penghasilan di kanan. Pada lebar ≤1000 px filter menjadi dialog; pada ≤720 px formasi menjadi kartu dengan aksi sebaris dan navigasi bawah berikon.
+
+Menu **Alat** memuat pencarian tersimpan, simpan pencarian, bagikan, CSV, dan cetak. Panel pencarian tersimpan tidak lagi mendahului hasil. Filter kuota/penghasilan ada di disclosure lanjutan. Lokasi lengkap dan semua kualifikasi tetap tersedia di detail. Penyimpanan lokal versi sebelumnya dipertahankan.
+
 ## Ruang kerja versi 5
 
 - Bandingkan 2–3 formasi berdasarkan instansi, penempatan, kuota, penghasilan, usia, jenis, dan seluruh kualifikasi. Pilihan tetap tersedia setelah memuat ulang.

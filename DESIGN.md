@@ -1,4 +1,23 @@
-# CASN Info: arah desain versi 3
+# CASN Info: direktori formasi versi 6
+
+## Arah aktif
+
+Direktori formasi untuk mencari, mempersempit, memeriksa detail, lalu menyimpan atau membandingkan pilihan. ENERGY 1 / RHYTHM 2 / MOTION 1. Desain tetap memakai Plus Jakarta Sans dan biru CASN Info; perubahan difokuskan pada hierarki, kepadatan, dan konsistensi.
+
+### Perbaikan dari versi 5
+
+- Pembuka menjadi judul satu baris, pencarian, dan statistik inline: hasil tidak lagi didahului hero besar dan panel pencarian tersimpan kosong.
+- Pencarian tersimpan menjadi dialog yang dibuka dari toolbar desktop atau menu Alat pada ponsel. Memanggil pencarian menutup dialog dan mengembalikan fokus ke judul hasil.
+- Desktop >1000 px: rail filter 252 px, hasil dua kolom internal (informasi utama dan kelompok kuota/penghasilan/aksi). Lebar 1001–1180 px memperkecil rail dan membungkus toolbar bila diperlukan.
+- Tablet 721–1000 px: hasil selebar halaman dan filter dalam dialog. Ponsel ≤720 px: kartu satu kolom, metrik sejajar, aksi satu baris, serta navigasi bawah dengan ikon dan label.
+- Filter kuota/penghasilan ditampilkan melalui disclosure karena bersifat penyaringan lanjutan. Pendidikan, instansi, jenis, dan lokasi tetap tersedia langsung.
+- Menu Alat mengelompokkan pencarian tersimpan, simpan pencarian, bagikan, CSV, dan cetak. Satu pemilik kontrol digunakan di kedua layout.
+- Logo dan judul menjadi jangkar visual tiap formasi. Lokasi diringkas menjadi dua baris; nilai lengkap dan seluruh kualifikasi selalu ada di panel detail.
+- Aksi utama detail ditempatkan di footer; salin/bagikan menjadi utilitas sekunder. Ini mengurangi tinggi footer ponsel tanpa menghapus fungsi.
+- Panel menggunakan border untuk pengelompokan; shadow hanya pada overlay/menu/tray karena berada di atas konten. Tidak ada ilustrasi, gradien, atau statistik baru.
+- Kontras teks memakai token ink/muted pada surface/bg; tema gelap memakai peran warna yang sama. Fokus keyboard terlihat; modal memakai dialog native dan menu tertutup lewat Escape.
+
+Alur yang diuji: cari → filter → detail → simpan/bandingkan → verifikasi BKN; kembali dari dialog tetap mempertahankan filter, posisi daftar, dan pilihan lokal. Riwayat desain di bawah menjelaskan versi terdahulu, bukan kontrak layout aktif.
 
 ## Ruang kerja versi 5
 
