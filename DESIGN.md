@@ -1,18 +1,23 @@
-# CASN Info: arah UX/UI versi 2
+# CASN Info: arah desain versi 3
 
-Portal pencarian karier untuk calon pelamar CASN. Tugas utama: mencari, mempersempit berdasarkan pendidikan, memeriksa rincian, menyimpan kandidat formasi, lalu memverifikasi pada sumber resmi.
+Tugas utama pengguna: mencari formasi, mempersempit berdasarkan pendidikan, memeriksa detail, menyimpan kandidat, lalu memverifikasi di SSCASN BKN.
 
-Arah terpilih: pencarian karier dengan header navy, aksen teal, filter samping, dan daftar kartu informatif. ENERGY 2 / RHYTHM 2 / MOTION 1. Alternatif tabel administratif terlalu padat untuk penggunaan ponsel; alternatif landing promosi menunda akses ke formasi.
+## Token
 
-- Navy pada pembuka membedakan orientasi awal dari area kerja tanpa efek latar atau ilustrasi.
-- Teal dipakai untuk seleksi, kualifikasi yang cocok, dan aksi hasil agar status mudah dipahami.
-- Segoe UI menggunakan font sistem yang familiar, dengan hierarki lebih jelas dan angka tabular untuk kuota.
-- Kolom pencarian ditempatkan sebelum ringkasan; distribusi instansi dipindah ke bawah supaya pencarian segera tersedia.
-- Sidebar mengelompokkan jenjang, jurusan, instansi, dan jenis formasi. Di ponsel menjadi disclosure bawaan yang dapat dibuka dan ditutup; tetap satu sumber DOM.
-- Kartu memisahkan identitas jabatan, penempatan, kualifikasi, kuota, penghasilan, dan detail. Teks penempatan panjang membungkus, tidak dipotong permanen.
-- Kualifikasi cocok ditampilkan terlebih dahulu; daftar lengkap tersedia di detail dan cetak.
-- Tidak menggunakan gambar, avatar, logo instansi, klaim status buka, atau metrik tanpa sumber.
-- Theme dan favorit memakai kunci penyimpanan lama agar preferensi pengguna bertahan.
-- Transisi hanya pada hover/active, indikator muat dibatasi lima putaran, reduced motion dihormati.
+- Warna: ink `#0F1B2D`, latar `#F4F6FA`, permukaan putih, garis `#E1E6EF`, aksen tunggal biru `#1E4FD6` (gelap: `#8AAEFF` di atas `#121A2B`).
+- Tipografi: Plus Jakarta Sans (rancangan Tokotype, Indonesia) untuk seluruh teks, angka tabular untuk kuota dan statistik. Fallback: Segoe UI, font sistem.
+- Bentuk: radius 14 px untuk panel, 10 px untuk kontrol, 6 px untuk tag.
 
-Data dan tautan sumber dipertahankan. Versi ini tidak menambahkan sinkronisasi atau mengubah klaim sumber data.
+## Keputusan
+
+- Pembuka putih dan ringkas: judul, kolom pencarian besar, lalu empat angka ringkasan dalam satu strip. Tanpa ilustrasi atau gradien.
+- Daftar formasi berupa satu panel dengan baris yang dipisahkan garis tipis, bukan tumpukan kartu identik. Kolom kiri menonjolkan kuota, tengah memuat jabatan, instansi, penempatan, dan kualifikasi, kanan memuat penghasilan dan aksi.
+- Filter di rail kiri yang lengket pada desktop; pada layar sempit menjadi disclosure native dengan lencana jumlah filter aktif.
+- Detail muncul sebagai panel samping (desktop) atau lembar bawah (ponsel) dari satu elemen `dialog`, sehingga pengguna tidak kehilangan posisi di daftar.
+- Satu momen kontras: panel penutup navy untuk ajakan memeriksa di SSCASN BKN.
+- Gerak hanya untuk respons aksi (panel detail, hover) dan skeleton muat dibatasi lima putaran. `prefers-reduced-motion` dihormati.
+- Teks antarmuka memakai huruf kecil kalimat, tanpa label kapital, tanda panah, atau tanda pisah panjang.
+
+## Sumber
+
+Tidak ada tautan kode sumber atau situs referensi pihak ketiga. Semua tautan verifikasi mengarah ke https://sscasn.bkn.go.id/.

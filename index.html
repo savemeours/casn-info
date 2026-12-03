@@ -1,23 +1,191 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Temukan formasi CASN berdasarkan pendidikan, jurusan, instansi, dan lokasi. Bandingkan kualifikasi, simpan pilihan, dan ekspor hasil pencarian."><meta name="theme-color" content="#102d3b"><title>CASN Info | Temukan Formasi Pilihanmu</title><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cari formasi CASN 2026 berdasarkan pendidikan, jurusan, instansi, dan lokasi. Bandingkan kualifikasi, simpan pilihan, lalu periksa di SSCASN BKN.">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<title>CASN Info 2026 | Cari formasi CASN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#query">Langsung ke pencarian</a>
-<header class="header"><div class="top"><a class="brand" href="./">CASN<span>info</span><small>2026</small></a><nav aria-label="Navigasi utama"><a class="nav-active" href="#explore">Cari formasi</a><a href="#institutions">Instansi</a></nav><div class="top-actions"><button id="source" class="quiet">Tentang data</button><button id="theme" aria-label="Ganti tema gelap atau terang">Tema gelap</button></div></div></header>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="CASN Info 2026, beranda"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CASN <b>Info</b></span><span class="brand-year">2026</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#explore">Formasi</a>
+      <a href="#institutions">Instansi</a>
+      <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN BKN</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="source" class="btn btn-ghost btn-sm" type="button">Tentang data</button>
+      <button id="theme" class="btn btn-ghost btn-sm" type="button" aria-label="Ganti tema gelap atau terang">Tema gelap</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<section class="hero" aria-labelledby="title"><div class="hero-inner"><div class="hero-copy"><p class="intro">Rencanakan langkah kariermu.</p><h1 id="title">Temukan formasi.<br><span>Tentukan pilihanmu.</span></h1><p class="hero-description">Telusuri formasi CASN sesuai pendidikan dan minatmu. Pelajari persyaratannya, lalu simpan pilihan yang ingin kamu pertimbangkan.</p></div><div class="hero-side"><p class="edition">SELEKSI CASN NASIONAL <strong>2026</strong></p><div class="data-note"><span>Waktu data referensi</span><time id="date">Sedang memuat…</time><small>Salinan tersimpan, bukan pembaruan langsung.</small></div></div></div></section>
-<div class="shell">
-<section class="search-panel" aria-label="Pencarian formasi"><div class="search-control"><label for="query">Apa formasi yang kamu cari?</label><div class="search-input"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Cari jabatan, lokasi, atau kode formasi…"><kbd>Ctrl K</kbd></div></div><a class="button primary search-action" href="#explore">Lihat hasil pencarian</a></section>
-<section class="snapshot" aria-label="Ringkasan hasil"><p>Ruang pilihanmu<span>Jumlah mengikuti filter aktif</span></p><dl class="metrics"><div><dt>Formasi</dt><dd id="total">...</dd></div><div><dt>Total kuota</dt><dd id="quota">...</dd></div><div><dt>Instansi</dt><dd id="agencies">...</dd></div></dl></section>
-<div class="workspace" id="explore">
-<aside class="filter-sidebar"><details id="filter-disclosure" open><summary><span>Sesuaikan pencarian</span><span class="filter-indicator" aria-hidden="true">＋</span></summary><section id="filters" aria-label="Filter pencarian"><div class="filter-heading"><h2>Filter formasi</h2><button id="reset" class="quiet">Reset filter</button></div><div class="filter-group"><h3>Jenjang pendidikan</h3><div id="levels" class="levels" aria-label="Jenjang pendidikan"></div></div><div class="filter-group major-field"><label for="major">Jurusan / program studi</label><p class="field-hint">Pilih satu atau beberapa jurusan.</p><input id="major" type="search" placeholder="Cari jurusan…" autocomplete="off" aria-controls="major-options" aria-expanded="false"><div id="major-options" class="options" hidden></div><div id="selected-majors" class="chips"></div><label class="check"><input type="checkbox" id="all-majors"><span>Sertakan formasi semua jurusan</span></label></div><div class="filter-group"><label for="agency">Instansi</label><select id="agency"><option value="">Semua instansi</option></select></div><div class="filter-group"><label for="type">Jenis formasi</label><select id="type"><option value="">Semua jenis</option></select></div></section></details><p class="sidebar-note"><strong>Sudah menemukan pilihan?</strong>Buka detail formasi untuk memeriksa pendidikan, penempatan, dan persyaratan sebelum menyimpannya.</p></aside>
-<section class="results" aria-label="Hasil pencarian"><div class="result-head"><div><p class="section-kicker">PILIHAN KARIER</p><h2>Jelajahi formasi</h2><p id="result-count" role="status" aria-live="polite">Memuat data formasi…</p></div><button id="saved" aria-pressed="false">Tersimpan <span id="saved-count">0</span></button></div><div class="result-tools"><div><label for="sort">Urutkan</label><select id="sort"><option value="quota">Kuota terbanyak</option><option value="salary">Gaji tertinggi</option><option value="name">Nama jabatan (A–Z)</option></select></div><div class="export-actions"><button id="export" disabled>Ekspor CSV</button><button id="print" disabled>Cetak / PDF</button></div></div><div id="active" class="chips active-filters" aria-label="Filter aktif"></div><div id="error" class="empty" hidden><h3>Data belum dapat dimuat</h3><p>Periksa koneksi internet, kemudian coba lagi. Pilihan filtermu tetap disimpan.</p><button id="retry">Muat ulang data</button></div><div id="rows" class="job-list" aria-busy="true"><div class="empty loading"><span class="loader" aria-hidden="true"></span><h3>Menyiapkan daftar formasi</h3><p>Salinan data sedang dimuat. Mohon tunggu sebentar.</p></div></div><div class="pager"><span id="range">Menyiapkan hasil…</span><div class="page-controls"><label for="size">Per halaman</label><select id="size"><option>20</option><option>50</option><option>100</option></select><button id="prev" aria-label="Halaman sebelumnya" disabled>Sebelumnya</button><span id="page">1 / 1</span><button id="next" aria-label="Halaman berikutnya" disabled>Berikutnya</button></div></div></section>
-</div>
-<section class="agency-section" id="institutions" aria-labelledby="agency-title"><div class="section-head"><div><p class="section-kicker">KENALI PILIHANNYA</p><h2 id="agency-title">Telusuri berdasarkan instansi</h2><p>Pilih instansi untuk melihat formasi yang sesuai dengan filtermu.</p></div><span id="agency-count" class="summary">Memuat…</span></div><div class="agency-panel"><div class="agency-head"><span>INSTANSI</span><span>PORSI KUOTA</span><span>FORMASI</span><span>KUOTA</span></div><div id="agency-list"></div><button class="quiet" id="more" hidden>Tampilkan semua instansi</button></div></section>
-<section class="verification"><h2>Pastikan informasi sebelum mendaftar.</h2><p>CASN Info adalah portal independen. Data berupa salinan dari situs referensi dan belum diverifikasi langsung ke BKN. Periksa ketersediaan, jadwal, dan syarat pada pengumuman resmi.</p><a class="button" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Buka SSCASN BKN</a></section>
-<footer><a class="brand" href="./">CASN<span>info</span><small>2026</small></a><p>Temukan pilihan, pertimbangkan dengan matang.<small>Sumber salinan: <a href="https://sscasn2026.debrians.dev/" target="_blank" rel="noopener">situs referensi</a>. Bukan situs resmi BKN.</small></p><a href="https://github.com/savemeours/casn-info" target="_blank" rel="noopener">Kode sumber</a></footer>
-</div></main>
-<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><div><p class="eyebrow" id="detail-kind">DETAIL FORMASI</p><h2 id="detail-title"></h2><p id="detail-sub"></p></div><button id="close" aria-label="Tutup detail">Tutup</button></div><div id="detail-content"></div><div class="dialog-actions"><button id="bookmark">Simpan formasi</button><button id="copy">Salin ringkasan</button><a class="button primary" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Kunjungi SSCASN</a></div></dialog><div class="toast" id="toast" role="status" hidden></div>
-</body></html>
+  <section class="intro" aria-labelledby="title">
+    <div class="wrap intro-inner">
+      <div class="intro-copy">
+        <h1 id="title">Cari formasi CASN 2026 yang sesuai pendidikanmu</h1>
+        <p>Telusuri jabatan, penempatan, kuota, dan kualifikasi. Simpan kandidat, lalu pastikan syaratnya di SSCASN BKN sebelum mendaftar.</p>
+      </div>
+      <div class="searchbox">
+        <label for="query" class="searchbox-label">Jabatan, lokasi, instansi, atau kode formasi</label>
+        <div class="searchbox-row">
+          <div class="search-input">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="query" type="search" placeholder="Contoh: Guru Samarinda" autocomplete="off">
+            <kbd aria-hidden="true">Ctrl K</kbd>
+          </div>
+          <a class="btn btn-primary" href="#explore">Lihat hasil</a>
+        </div>
+      </div>
+      <dl class="stats" aria-label="Ringkasan hasil sesuai filter">
+        <div><dt>Formasi</dt><dd id="total">...</dd></div>
+        <div><dt>Total kuota</dt><dd id="quota">...</dd></div>
+        <div><dt>Instansi</dt><dd id="agencies">...</dd></div>
+        <div class="stats-date"><dt>Data tersimpan per</dt><dd><time id="date">Memuat...</time></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap workspace" id="explore">
+    <aside class="rail" aria-label="Filter formasi">
+      <details id="filter-disclosure" open>
+        <summary class="rail-toggle"><span>Filter</span><span id="filter-count" class="badge" hidden>0</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div id="filters" class="rail-body">
+          <div class="rail-head"><h2>Filter formasi</h2><button id="reset" class="btn btn-link" type="button">Reset</button></div>
+
+          <fieldset class="field">
+            <legend>Jenjang pendidikan</legend>
+            <div id="levels" class="levels"></div>
+          </fieldset>
+
+          <div class="field major-field">
+            <label for="major">Jurusan atau program studi</label>
+            <input id="major" type="search" placeholder="Cari jurusan" autocomplete="off" aria-controls="major-options" aria-expanded="false">
+            <div id="major-options" class="options" hidden></div>
+            <div id="selected-majors" class="chips"></div>
+            <label class="check"><input type="checkbox" id="all-majors"><span>Sertakan formasi semua jurusan</span></label>
+          </div>
+
+          <div class="field">
+            <label for="agency">Instansi</label>
+            <select id="agency"><option value="">Semua instansi</option></select>
+          </div>
+
+          <div class="field">
+            <label for="type">Jenis formasi</label>
+            <select id="type"><option value="">Semua jenis</option></select>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <section class="results" aria-label="Hasil pencarian">
+      <div class="results-bar">
+        <div class="results-title">
+          <h2>Daftar formasi</h2>
+          <p id="result-count" role="status" aria-live="polite">Memuat data formasi...</p>
+        </div>
+        <div class="results-tools">
+          <div class="tool">
+            <label for="sort">Urutkan</label>
+            <select id="sort">
+              <option value="quota">Kuota terbanyak</option>
+              <option value="salary">Penghasilan tertinggi</option>
+              <option value="name">Nama jabatan A-Z</option>
+            </select>
+          </div>
+          <button id="saved" class="btn btn-outline btn-sm" type="button" aria-pressed="false">Tersimpan <span id="saved-count" class="badge">0</span></button>
+          <button id="export" class="btn btn-outline btn-sm" type="button" disabled>Ekspor CSV</button>
+          <button id="print" class="btn btn-outline btn-sm" type="button" disabled>Cetak atau PDF</button>
+        </div>
+      </div>
+
+      <div id="active" class="chips active-filters" aria-label="Filter aktif"></div>
+
+      <div id="error" class="state" hidden>
+        <h3>Data belum dapat dimuat</h3>
+        <p>Periksa koneksi internet, lalu muat ulang. Pilihan filtermu tetap tersimpan.</p>
+        <button id="retry" class="btn btn-primary" type="button">Muat ulang data</button>
+      </div>
+
+      <div id="rows" class="job-list" aria-busy="true"></div>
+
+      <div class="pager">
+        <span id="range">Menyiapkan hasil...</span>
+        <div class="pager-controls">
+          <label for="size">Per halaman</label>
+          <select id="size"><option>20</option><option>50</option><option>100</option></select>
+          <button id="prev" class="btn btn-outline btn-sm" type="button" aria-label="Halaman sebelumnya" disabled>Sebelumnya</button>
+          <span id="page" class="pager-page">1 / 1</span>
+          <button id="next" class="btn btn-outline btn-sm" type="button" aria-label="Halaman berikutnya" disabled>Berikutnya</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap agency-section" id="institutions" aria-labelledby="agency-title">
+    <div class="section-head">
+      <div>
+        <h2 id="agency-title">Formasi berdasarkan instansi</h2>
+        <p>Pilih instansi untuk mempersempit daftar formasi. Angka mengikuti filter yang aktif.</p>
+      </div>
+      <span id="agency-count" class="summary">Memuat...</span>
+    </div>
+    <div class="agency-panel">
+      <div class="agency-head" aria-hidden="true"><span>Instansi</span><span>Porsi kuota</span><span>Formasi</span><span>Kuota</span></div>
+      <div id="agency-list"></div>
+      <button class="btn btn-link agency-more" id="more" type="button" hidden>Tampilkan semua instansi</button>
+    </div>
+  </section>
+
+  <section class="wrap verify" aria-labelledby="verify-title">
+    <div class="verify-box">
+      <div>
+        <h2 id="verify-title">Periksa lagi di SSCASN BKN sebelum mendaftar</h2>
+        <p>CASN Info adalah portal independen, bukan situs resmi BKN. Data berupa salinan tersimpan dan belum diverifikasi langsung ke BKN. Jadwal, status pendaftaran, dan syarat lengkap hanya berlaku sesuai pengumuman resmi.</p>
+      </div>
+      <a class="btn btn-primary" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Buka SSCASN BKN</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="./" aria-label="CASN Info 2026, beranda"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CASN <b>Info</b></span><span class="brand-year">2026</span></a>
+    <p>Portal pencarian formasi CASN independen. Situs ini tidak meminta NIK, dokumen, atau kata sandi SSCASN.</p>
+    <a class="footer-link" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN BKN</a>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="sheet-head">
+    <div class="sheet-heading">
+      <p class="sheet-kind" id="detail-kind">Detail formasi</p>
+      <h2 id="detail-title"></h2>
+      <p id="detail-sub"></p>
+    </div>
+    <button id="close" class="btn btn-ghost btn-sm" type="button" aria-label="Tutup detail">Tutup</button>
+  </div>
+  <div id="detail-content" class="sheet-body"></div>
+  <div class="sheet-actions">
+    <button id="bookmark" class="btn btn-outline" type="button">Simpan formasi</button>
+    <button id="copy" class="btn btn-outline" type="button">Salin ringkasan</button>
+    <a class="btn btn-primary" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Buka SSCASN BKN</a>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

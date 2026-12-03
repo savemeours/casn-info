@@ -1,25 +1,31 @@
-# CASN Info
+# CASN Info 2026
 
-Portal pencarian formasi CASN independen pada https://savemeours.github.io/casn-info/.
+Portal pencarian formasi CASN independen. Bukan situs resmi BKN.
 
-## UX/UI versi 2
+## Fitur
 
-Pembuka navy, pencarian utama, filter samping pada desktop dan disclosure pada ponsel, kartu formasi dengan kuota/penghasilan/kualifikasi, serta detail modal. Tema terang/gelap dan favorit lokal dipertahankan.
-
-Filter mendukung jenjang, jurusan multi-pilih, semua jurusan, instansi, jenis, kata kunci, dan favorit. Hasil dapat diurutkan, dipaginasi, diekspor CSV, atau dicetak/PDF (maksimal 1.000 hasil). Filter tersimpan dalam URL.
+- Pencarian jabatan, lokasi, instansi, dan kode formasi (pintasan Ctrl K).
+- Filter jenjang pendidikan, jurusan multi-pilih, semua jurusan, instansi, dan jenis formasi. Filter tersimpan di URL.
+- Daftar formasi dengan kuota, penghasilan, dan kualifikasi; detail terbuka sebagai panel samping (lembar bawah di ponsel).
+- Simpan formasi, urutkan, paginasi, ekspor CSV, dan cetak atau PDF (maksimal 1.000 hasil).
+- Distribusi instansi mengikuti filter aktif.
+- Tema terang dan gelap mengikuti pengaturan perangkat, dapat diganti manual.
 
 ## Data
 
-Bukan situs resmi BKN. Snapshot berasal dari https://sscasn2026.debrians.dev/ dan belum diverifikasi langsung ke BKN. Waktu/cakupan ditampilkan di Tentang data. Formasi tanpa kualifikasi pendidikan tidak tercakup. Tidak ada sinkronisasi otomatis atau jaminan status pendaftaran.
+`data.json` memuat `fields`, kamus `strings`, dan `rows`; teks disimpan sebagai indeks kamus untuk mengurangi ukuran. Data berupa salinan tersimpan dan belum diverifikasi langsung ke BKN. Formasi tanpa kualifikasi pendidikan tidak tercakup. Tidak ada sinkronisasi otomatis.
 
-Periksa https://sscasn.bkn.go.id/ dan pengumuman instansi sebelum mendaftar. Situs tidak meminta NIK, dokumen, atau kredensial SSCASN. Favorit dan tema disimpan pada localStorage perangkat pengguna.
+Seluruh tautan verifikasi mengarah ke https://sscasn.bkn.go.id/. Situs tidak meminta NIK, dokumen, atau kredensial SSCASN. Formasi tersimpan dan tema disimpan di localStorage perangkat pengguna (kunci `casn-info-saved` dan `casn-info-theme`).
 
-`data.json` memuat `fields`, kamus `strings`, dan rekaman `rows`; teks disimpan sebagai indeks kamus untuk mengurangi ukuran tanpa menggandakan teks persyaratan.
+## Menjalankan
 
-## Menjalankan dan menerbitkan
+HTML, CSS, dan JavaScript tanpa framework. Satu-satunya sumber eksternal adalah font Plus Jakarta Sans dari Google Fonts, dengan fallback font sistem.
 
-HTML, CSS, JavaScript tanpa dependensi. Jalankan server statis seperti `python -m http.server 8080` dari root. Periksa sintaks menggunakan `node --check app.js`.
+```
+python -m http.server 8080
+node --check app.js
+```
 
-GitHub Pages: main, direktori root. Perubahan pada main diterbitkan oleh workflow Pages bawaan. Riwayat commit menyimpan versi sebelumnya.
+Untuk GitHub Pages, terbitkan dari cabang main, direktori root.
 
-Arah desain: [DESIGN.md](DESIGN.md). Bukti pengujian dan batasannya: [QA.md](QA.md).
+Arah desain: [DESIGN.md](DESIGN.md). Hasil pengujian: [QA.md](QA.md).
