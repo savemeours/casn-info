@@ -1,5 +1,15 @@
 # CASN Info 2026
 
+## Ruang kerja versi 5
+
+- Bandingkan 2–3 formasi berdasarkan instansi, penempatan, kuota, penghasilan, usia, jenis, dan seluruh kualifikasi. Pilihan tetap tersedia setelah memuat ulang.
+- Simpan hingga 6 kombinasi pencarian bernama, panggil kembali, atau hapus. Nama yang sama memperbarui pencarian sebelumnya.
+- Filter kata kunci penempatan, kuota minimum, dan batas bawah nilai penghasilan tertinggi dalam data. Nilai penghasilan bukan jaminan gaji maupun keputusan kelayakan.
+- Bagikan tautan pencarian dan tautan langsung ke detail formasi. Berbagi daftar favorit lokal sengaja dibatasi karena tidak tersedia di perangkat penerima.
+- Desktop menggunakan filter samping dan baris formasi. Ponsel menggunakan kartu, dialog filter satu layar, dan navigasi bawah. Filter yang sama dipindahkan di DOM saat breakpoint 860 px berubah.
+- Pencarian, pilihan perbandingan, dan favorit disimpan lokal melalui localStorage. Tidak ada akun, pengingat otomatis, atau sinkronisasi lintas perangkat.
+- Perbandingan pada layar sempit digulir di dalam tabel; halaman utama tidak bergulir horizontal.
+
 Portal pencarian formasi CASN independen. Bukan situs resmi BKN.
 
 ## Fitur

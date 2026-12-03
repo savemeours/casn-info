@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4-logos">
-<script defer src="app.js?v=4-logos"></script>
+<link rel="stylesheet" href="style.css?v=5-workspace">
+<script defer src="app.js?v=5-workspace"></script>
 </head>
 <body>
 <a class="skip" href="#query">Langsung ke pencarian</a>
@@ -25,7 +25,7 @@
       <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN BKN</a>
     </nav>
     <div class="topbar-actions">
-      <button id="source" class="btn btn-ghost btn-sm" type="button">Tentang data</button>
+      <button id="source" class="btn btn-ghost btn-sm" type="button"><span class="desktop-label">Tentang data</span><span class="mobile-label">Data</span></button>
       <button id="theme" class="btn btn-ghost btn-sm" type="button" aria-label="Ganti tema gelap atau terang">Tema gelap</button>
     </div>
   </div>
@@ -35,8 +35,9 @@
   <section class="intro" aria-labelledby="title">
     <div class="wrap intro-inner">
       <div class="intro-copy">
-        <h1 id="title">Cari formasi CASN 2026 yang sesuai pendidikanmu</h1>
-        <p>Telusuri jabatan, penempatan, kuota, dan kualifikasi. Simpan kandidat, lalu pastikan syaratnya di SSCASN BKN sebelum mendaftar.</p>
+        <p class="intro-eyebrow">Rencanakan pilihan formasi</p>
+        <h1 id="title">Temukan formasi.<br>Bandingkan pilihanmu.</h1>
+        <p>Cari sesuai pendidikan dan penempatan, simpan pencarian, lalu bandingkan hingga tiga formasi sebelum memeriksa syarat resmi.</p>
       </div>
       <div class="searchbox">
         <label for="query" class="searchbox-label">Jabatan, lokasi, instansi, atau kode formasi</label>
@@ -58,7 +59,15 @@
     </div>
   </section>
 
+  <section class="wrap search-library" aria-label="Pencarian tersimpan">
+    <div class="library-heading"><div><h2>Pencarianmu</h2><p>Simpan kombinasi filter untuk dipakai kembali di perangkat ini.</p></div><button id="save-search-open" class="btn btn-outline btn-sm" type="button">Simpan pencarian</button></div>
+    <form id="save-search-form" hidden><label for="search-name">Nama pencarian</label><div class="search-name-row"><input id="search-name" maxlength="60" required placeholder="Contoh: SLTA di Cirebon"><button class="btn btn-primary" type="submit">Simpan</button><button id="save-search-cancel" class="btn btn-ghost" type="button">Batal</button></div></form>
+    <div id="search-library-list" class="search-library-list"></div>
+  </section>
+
   <div class="wrap workspace" id="explore">
+    <div class="mobile-workspace-tools"><button id="open-filters" class="btn btn-outline" type="button">Filter <span id="mobile-filter-count" class="badge">0</span></button><button id="mobile-share" class="btn btn-outline" type="button">Bagikan pencarian</button></div>
+    <div id="rail-home">
     <aside class="rail" aria-label="Filter formasi">
       <details id="filter-disclosure" open>
         <summary class="rail-toggle"><span>Filter</span><span id="filter-count" class="badge" hidden>0</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -87,9 +96,13 @@
             <label for="type">Jenis formasi</label>
             <select id="type"><option value="">Semua jenis</option></select>
           </div>
+          <div class="field"><label for="location">Kata kunci penempatan</label><input id="location" type="search" placeholder="Kota, provinsi, atau unit kerja" autocomplete="off"></div>
+          <div class="field"><label for="minQuota">Kuota minimum</label><input id="minQuota" type="number" min="0" step="1" placeholder="Tanpa batas minimum"></div>
+          <div class="field"><label for="minSalary">Penghasilan maksimum setidaknya</label><input id="minSalary" type="number" min="0" step="100000" placeholder="Contoh: 5000000"><small>Memfilter nilai penghasilan tertinggi yang tercantum, bukan gaji pasti.</small></div>
         </div>
       </details>
     </aside>
+    </div>
 
     <section class="results" aria-label="Hasil pencarian">
       <div class="results-bar">
@@ -109,6 +122,7 @@
           <button id="saved" class="btn btn-outline btn-sm" type="button" aria-pressed="false">Tersimpan <span id="saved-count" class="badge">0</span></button>
           <button id="export" class="btn btn-outline btn-sm" type="button" disabled>Ekspor CSV</button>
           <button id="print" class="btn btn-outline btn-sm" type="button" disabled>Cetak atau PDF</button>
+          <button id="share-search" class="btn btn-outline btn-sm desktop-share" type="button">Bagikan pencarian</button>
         </div>
       </div>
 
@@ -182,9 +196,17 @@
   <div class="sheet-actions">
     <button id="bookmark" class="btn btn-outline" type="button">Simpan formasi</button>
     <button id="copy" class="btn btn-outline" type="button">Salin ringkasan</button>
+    <button id="detail-compare" class="btn btn-outline" type="button">Bandingkan</button>
+    <button id="detail-share" class="btn btn-outline" type="button">Bagikan formasi</button>
     <a class="btn btn-primary" href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">Buka SSCASN BKN</a>
   </div>
 </dialog>
+
+<dialog id="filter-dialog" aria-labelledby="filter-dialog-title" class="filter-dialog"><div class="sheet-head"><div><p class="sheet-kind">Persempit pilihan</p><h2 id="filter-dialog-title">Filter formasi</h2></div><button id="close-filters" class="btn btn-ghost" type="button">Tutup</button></div><div id="filter-dialog-body" class="filter-dialog-body"></div><div class="sheet-actions"><button id="apply-filters" class="btn btn-primary" type="button">Lihat hasil</button></div></dialog>
+
+<aside id="compare-tray" class="compare-tray" aria-label="Pilihan perbandingan" hidden><div><strong id="compare-summary">0 formasi dipilih</strong><span>Maksimal 3 formasi</span></div><div class="compare-tray-actions"><button id="compare-clear" class="btn btn-ghost btn-sm" type="button">Kosongkan</button><button id="compare-open" class="btn btn-primary" type="button">Lihat perbandingan</button></div></aside>
+<dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-title"><div class="sheet-head"><div><p class="sheet-kind">Pilihanmu, berdampingan</p><h2 id="compare-title">Bandingkan formasi</h2><p>Periksa kualifikasi dan penempatan, bukan hanya kuota.</p></div><button id="compare-close" class="btn btn-ghost" type="button">Tutup</button></div><p class="comparison-hint">Geser tabel ke samping untuk melihat pilihan lain.</p><div id="compare-content" class="comparison-body" tabindex="0" aria-label="Tabel perbandingan, dapat digulir"></div><p class="compare-notice">Data salinan, bukan status pendaftaran langsung. Penghasilan berupa estimasi dalam data sumber. Verifikasi di SSCASN BKN.</p></dialog>
+<nav class="mobile-nav" aria-label="Navigasi ponsel"><a href="#explore">Formasi</a><button id="mobile-saved" type="button" aria-pressed="false">Tersimpan <span id="mobile-saved-count">0</span></button><button id="mobile-compare" type="button">Bandingkan <span id="mobile-compare-count">0</span></button><button id="mobile-filters" type="button">Filter</button></nav>
 
 <div class="toast" id="toast" role="status" hidden></div>
 </body>

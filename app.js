@@ -1,7 +1,7 @@
 'use strict';
 
 const SSCASN_URL = 'https://sscasn.bkn.go.id/';
-const STORAGE = { saved: 'casn-info-saved', theme: 'casn-info-theme' };
+const STORAGE = { saved: 'casn-info-saved', theme: 'casn-info-theme', compare: 'casn-info-compare', searches: 'casn-info-searches' };
 const LEVEL_ORDER = ['S-3', 'S-2', 'Spesialis', 'Profesi', 'S-1', 'D-IV', 'D-III', 'SLTA', 'Lainnya'];
 const COLLAPSED_AGENCIES = 6;
 const AGENCY_IDENTITIES = {
@@ -50,8 +50,15 @@ const salary = r => {
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 
 let bookmarks = new Set(read(STORAGE.saved, []));
+const storedCompare = read(STORAGE.compare, []);
+let comparison = new Set(Array.isArray(storedCompare) ? storedCompare.filter(x => typeof x === 'string').slice(0, 3) : []);
+const storedSearches = read(STORAGE.searches, []);
+let searches = Array.isArray(storedSearches) ? storedSearches.filter(x => x && typeof x.name === 'string' && x.filters && typeof x.filters === 'object').slice(0, 6) : [];
+const initialFormasi = new URLSearchParams(location.search).get('formasi');
 let dataset = null, rows = [], filtered = [], agencies = [], activeRow = null, expanded = false, majorNames = [];
-const state = { level: '', majors: [], query: '', agency: '', type: '', sort: 'quota', page: 1, size: 20, allMajors: false, saved: false };
+const state = { level: '', majors: [], query: '', agency: '', type: '', location: '', minQuota: '', minSalary: '', sort: 'quota', page: 1, size: 20, allMajors: false, saved: false };
+const filterKeys = ['level', 'agency', 'type', 'query', 'location', 'minQuota', 'minSalary'];
+const nonnegative = value => /^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value)) ? String(Number(value)) : '';
 
 /* ---------- Umum ---------- */
 function toast(message) {
@@ -62,7 +69,7 @@ function toast(message) {
   toast.timer = setTimeout(() => { el.hidden = true; }, 3500);
 }
 function savePrefs(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast('Penyimpanan browser tidak tersedia.'); }
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { toast('Penyimpanan browser tidak tersedia. Perubahan hanya berlaku selama halaman ini terbuka.'); return false; }
 }
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -104,6 +111,7 @@ async function load() {
     if (!data.rows?.length || !Array.isArray(data.strings)) throw Error('Dataset kosong');
     dataset = data;
     rows = decode(data);
+    comparison = new Set([...comparison].filter(id => rows.some(r => r.id === id)));
     const stamp = data.downloaded_at || data.source_updated_at;
     $('date').textContent = new Date(stamp).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }) + ' WIB';
     $('date').dateTime = stamp;
@@ -134,6 +142,9 @@ async function load() {
 
 /* ---------- Filter ---------- */
 function matches(r, skipAgency = false) {
+  if (state.location && !String(r.lokasi_formasi || '').toLocaleLowerCase('id').includes(state.location.trim().toLocaleLowerCase('id'))) return false;
+  if (state.minQuota && Number(r.jumlah || 0) < Number(state.minQuota)) return false;
+  if (state.minSalary && Number(r.gaji_max || r.gaji_min || 0) < Number(state.minSalary)) return false;
   if (state.level && !r.pendidikan_list.some(p => p.jenjang === state.level)) return false;
   if (!skipAgency && state.agency && r.instansi !== state.agency) return false;
   if (state.type && r.jenis_formasi !== state.type) return false;
@@ -155,7 +166,7 @@ const sorters = {
 };
 
 function activeFilterCount() {
-  return [state.level, state.majors.length, state.allMajors, state.agency, state.type].filter(Boolean).length;
+  return [state.level, state.majors.length, state.allMajors, state.agency, state.type, state.location, state.minQuota, state.minSalary].filter(Boolean).length;
 }
 
 function apply() {
@@ -179,12 +190,17 @@ function apply() {
   $('result-count').textContent = num(filtered.length) + ' formasi sesuai filter';
   $('saved-count').textContent = num(bookmarks.size);
   $('saved').setAttribute('aria-pressed', String(state.saved));
+  $('mobile-saved-count').textContent = num(bookmarks.size);
+  $('mobile-saved').setAttribute('aria-pressed', String(state.saved));
   const count = activeFilterCount();
   $('filter-count').textContent = count;
   $('filter-count').hidden = !count;
+  $('mobile-filter-count').textContent = count;
+  $('apply-filters').textContent = 'Lihat ' + num(filtered.length) + ' formasi';
   renderChips();
   renderRows();
   renderAgencies();
+  renderComparisonStatus();
   syncURL();
 }
 function refresh() { state.page = 1; apply(); }
@@ -238,6 +254,7 @@ function jobCard(r, all) {
         <button type="button" class="btn btn-outline btn-sm" data-id="${esc(r.id)}" aria-label="Lihat detail ${esc(r.nama_jabatan)}">Lihat detail</button>
         <button type="button" class="btn btn-outline btn-sm save" data-save="${esc(r.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Hapus dari tersimpan' : 'Simpan'}: ${esc(r.nama_jabatan)}">${BOOKMARK_ICON}</button>
       </div>
+      <button type="button" class="compare-pick" data-compare="${esc(r.id)}" aria-pressed="${comparison.has(r.id)}">${comparison.has(r.id) ? 'Dipilih untuk dibandingkan' : 'Bandingkan formasi'}</button>
     </div>
   </article>`;
 }
@@ -266,6 +283,7 @@ function renderChips() {
   const active = [
     ['level', state.level], ['agency', state.agency], ['type', title(state.type)], ['query', state.query],
     ['allMajors', state.allMajors ? 'Semua jurusan' : ''], ['saved', state.saved ? 'Hanya tersimpan' : '']
+    , ['location', state.location], ['minQuota', state.minQuota ? 'Kuota ≥ ' + num(state.minQuota) : ''], ['minSalary', state.minSalary ? 'Penghasilan ≥ ' + rupiah(state.minSalary) : '']
   ].filter(([, v]) => v);
   $('active').innerHTML = active.map(([k, v]) => `<button type="button" data-remove="${k}" aria-label="Hapus filter ${esc(v)}">${esc(v)}</button>`).join('');
 }
@@ -313,9 +331,18 @@ $('query').oninput = () => {
 $('size').onchange = () => { state.size = Number($('size').value); refresh(); };
 $('all-majors').onchange = () => { state.allMajors = $('all-majors').checked; refresh(); };
 $('saved').onclick = () => { state.saved = !state.saved; refresh(); };
+['location', 'minQuota', 'minSalary'].forEach(k => {
+  $(k).oninput = () => {
+    state[k] = k === 'location' ? $(k).value : nonnegative($(k).value);
+    clearTimeout(window.extraFilterTimer);
+    window.extraFilterTimer = setTimeout(refresh, 180);
+  };
+});
 $('reset').onclick = () => {
-  Object.assign(state, { level: '', majors: [], query: '', agency: '', type: '', sort: 'quota', page: 1, allMajors: false, saved: false });
-  for (const k of ['major', 'query', 'agency', 'type']) $(k).value = '';
+  clearTimeout(window.searchTimer);
+  clearTimeout(window.extraFilterTimer);
+  Object.assign(state, { level: '', majors: [], query: '', agency: '', type: '', location: '', minQuota: '', minSalary: '', sort: 'quota', page: 1, allMajors: false, saved: false });
+  for (const k of ['major', 'query', 'agency', 'type', 'location', 'minQuota', 'minSalary']) $(k).value = '';
   $('sort').value = 'quota';
   $('all-majors').checked = false;
   closeMajors();
@@ -380,6 +407,7 @@ function toggleSave(id) {
   savePrefs(STORAGE.saved, [...bookmarks]);
   const nowSaved = bookmarks.has(id);
   $('saved-count').textContent = num(bookmarks.size);
+  $('mobile-saved-count').textContent = num(bookmarks.size);
   if (state.saved) apply();
   else document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
     b.setAttribute('aria-pressed', String(nowSaved));
@@ -410,11 +438,16 @@ function details(r) {
     <p class="notice">Informasi ini berasal dari salinan tersimpan. Periksa seluruh syarat dan status pendaftaran di SSCASN BKN atau pengumuman resmi instansi.</p>`;
   $('bookmark').hidden = false;
   $('copy').hidden = false;
+  $('detail-compare').hidden = false;
+  $('detail-share').hidden = false;
+  $('detail-compare').textContent = comparison.has(r.id) ? 'Hapus perbandingan' : 'Bandingkan';
   $('bookmark').textContent = bookmarks.has(r.id) ? 'Hapus dari tersimpan' : 'Simpan formasi';
   $('detail').showModal();
 }
 
 $('rows').onclick = e => {
+  const compare = e.target.closest('[data-compare]');
+  if (compare) { toggleCompare(compare.dataset.compare); return; }
   const reset = e.target.closest('[data-reset-results]');
   if (reset) { $('reset').click(); return; }
   const save = e.target.closest('[data-save]');
@@ -453,6 +486,8 @@ $('source').onclick = () => {
     <section><h3>Privasi</h3><p>Formasi tersimpan dan pilihan tema hanya disimpan di browser perangkat ini. Situs tidak meminta NIK, kata sandi SSCASN, atau dokumen pribadi.</p></section>`;
   $('bookmark').hidden = true;
   $('copy').hidden = true;
+  $('detail-compare').hidden = true;
+  $('detail-share').hidden = true;
   $('detail').showModal();
 };
 
@@ -487,7 +522,7 @@ $('retry').onclick = load;
 /* ---------- URL ---------- */
 function syncURL() {
   const p = new URLSearchParams();
-  for (const k of ['level', 'agency', 'type', 'query']) if (state[k]) p.set(k, state[k]);
+  for (const k of filterKeys) if (state[k]) p.set(k, state[k]);
   state.majors.forEach(m => p.append('major', m));
   if (state.allMajors) p.set('all', '1');
   if (state.saved) p.set('saved', '1');
@@ -498,7 +533,9 @@ function syncURL() {
 }
 function restoreURL() {
   const p = new URLSearchParams(location.search);
-  for (const k of ['level', 'agency', 'type', 'query']) state[k] = p.get(k) || '';
+  for (const k of filterKeys) state[k] = p.get(k) || '';
+  state.minQuota = nonnegative(state.minQuota);
+  state.minSalary = nonnegative(state.minSalary);
   state.majors = p.getAll('major');
   state.allMajors = p.get('all') === '1';
   state.saved = p.get('saved') === '1';
@@ -507,13 +544,150 @@ function restoreURL() {
   $('query').value = state.query;
   $('all-majors').checked = state.allMajors;
   $('sort').value = state.sort;
+  for (const k of ['location', 'minQuota', 'minSalary']) $(k).value = state[k];
 }
+
+/* ---------- Pilihan dan pencarian ---------- */
+function renderComparisonStatus() {
+  const count = comparison.size;
+  $('compare-tray').hidden = !count;
+  document.body.classList.toggle('has-comparison', count > 0);
+  $('compare-summary').textContent = count + ' formasi dipilih';
+  $('mobile-compare-count').textContent = count;
+  $('compare-open').disabled = count < 2;
+  $('compare-open').textContent = count < 2 ? 'Pilih 1 formasi lagi' : 'Bandingkan ' + count + ' formasi';
+  document.querySelectorAll('[data-compare]').forEach(button => {
+    const selected = comparison.has(button.dataset.compare);
+    button.setAttribute('aria-pressed', String(selected));
+    button.textContent = selected ? 'Dipilih untuk dibandingkan' : 'Bandingkan formasi';
+  });
+  if (activeRow) $('detail-compare').textContent = comparison.has(activeRow.id) ? 'Hapus perbandingan' : 'Bandingkan';
+}
+function toggleCompare(id) {
+  if (!rows.some(r => r.id === id)) return;
+  if (comparison.has(id)) comparison.delete(id);
+  else if (comparison.size >= 3) { toast('Maksimal 3 formasi. Hapus salah satu pilihan lebih dulu.'); return; }
+  else comparison.add(id);
+  savePrefs(STORAGE.compare, [...comparison]);
+  renderComparisonStatus();
+}
+function openComparison() {
+  const selected = [...comparison].map(id => rows.find(r => r.id === id)).filter(Boolean);
+  if (selected.length < 2) { toast('Pilih minimal 2 formasi melalui tombol Bandingkan formasi.'); return; }
+  const attributes = [
+    ['Instansi', r => agencyLogo(r.instansi) + '<span>' + esc(r.instansi) + '</span>'],
+    ['Penempatan', r => esc(r.lokasi_formasi || 'Tidak dicantumkan')],
+    ['Kuota', r => num(r.jumlah) + ' orang'],
+    ['Estimasi penghasilan', r => esc(salary(r))],
+    ['Jenis formasi', r => esc(title(r.jenis_formasi))],
+    ['Rentang usia dalam data', r => r.usia_min && r.usia_max ? esc(r.usia_min) + '–' + esc(r.usia_max) + ' tahun' : 'Tidak dicantumkan'],
+    ['Kualifikasi pendidikan', r => '<ul>' + r.pendidikan_list.map(p => '<li>' + esc(p.jenjang + ' ' + title(p.prodi)) + '</li>').join('') + '</ul>'],
+    ['Kode formasi', r => esc(r.jabatan_kode)]
+  ];
+  $('compare-content').innerHTML = `<table class="comparison-table"><caption class="sr-only">Perbandingan ${selected.length} formasi pilihan</caption><thead><tr><th scope="col">Kriteria</th>${selected.map(r => `<th scope="col"><h3>${esc(r.nama_jabatan)}</h3><button class="btn btn-link" data-compare-remove="${esc(r.id)}" type="button" aria-label="Hapus ${esc(r.nama_jabatan)} dari perbandingan">Hapus pilihan</button></th>`).join('')}</tr></thead><tbody>${attributes.map(([label, value]) => `<tr><th scope="row">${label}</th>${selected.map(r => `<td>${value(r)}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Periksa lengkap</th>${selected.map(r => `<td><button class="btn btn-outline" type="button" data-compare-detail="${esc(r.id)}">Buka detail</button></td>`).join('')}</tr></tbody></table>`;
+  if (!$('compare-dialog').open) $('compare-dialog').showModal();
+}
+$('compare-open').onclick = openComparison;
+$('mobile-compare').onclick = openComparison;
+$('compare-close').onclick = () => $('compare-dialog').close();
+$('compare-clear').onclick = () => { comparison.clear(); savePrefs(STORAGE.compare, []); renderComparisonStatus(); };
+$('detail-compare').onclick = () => { if (activeRow) toggleCompare(activeRow.id); };
+$('compare-content').onclick = e => {
+  const remove = e.target.closest('[data-compare-remove]');
+  if (remove) {
+    toggleCompare(remove.dataset.compareRemove);
+    if (comparison.size < 2) { $('compare-dialog').close(); toast('Pilih minimal 2 formasi untuk membandingkan.'); }
+    else { openComparison(); $('compare-content').querySelector('button')?.focus(); }
+  }
+  const detail = e.target.closest('[data-compare-detail]');
+  if (detail) { $('compare-dialog').close(); const r = rows.find(r => r.id === detail.dataset.compareDetail); if (r) details(r); }
+};
+
+function searchSnapshot() {
+  const filters = Object.fromEntries(filterKeys.map(k => [k, state[k]]));
+  return { ...filters, majors: [...state.majors], allMajors: state.allMajors, sort: state.sort };
+}
+function renderSearchLibrary() {
+  $('search-library-list').innerHTML = searches.length ? searches.map((search, i) => `<div class="saved-search"><button type="button" data-search-load="${i}"><strong>${esc(search.name)}</strong><span>${esc([search.filters.level, search.filters.location, search.filters.agency].filter(Boolean).join(' · ') || search.filters.query || 'Semua formasi')}</span></button><button type="button" class="delete-search" data-search-delete="${i}" aria-label="Hapus pencarian ${esc(search.name)}">Hapus</button></div>`).join('') : '<p class="library-empty">Belum ada pencarian tersimpan. Atur filter, lalu pilih Simpan pencarian.</p>';
+}
+$('save-search-open').onclick = () => { $('save-search-form').hidden = false; $('search-name').focus(); };
+$('save-search-cancel').onclick = () => { $('save-search-form').hidden = true; $('save-search-open').focus(); };
+$('save-search-form').onsubmit = e => {
+  e.preventDefault();
+  const name = $('search-name').value.trim();
+  if (!name) { $('search-name').setCustomValidity('Isi nama pencarian.'); $('search-name').reportValidity(); return; }
+  const next = searches.filter(s => s.name !== name);
+  if (next.length >= 6) { toast('Maksimal 6 pencarian. Hapus pencarian yang tidak diperlukan.'); return; }
+  next.unshift({ name: name.slice(0, 60), filters: searchSnapshot() });
+  searches = next;
+  const persisted = savePrefs(STORAGE.searches, searches);
+  renderSearchLibrary();
+  $('save-search-form').hidden = true;
+  $('search-name').value = '';
+  $('save-search-open').focus();
+  if (persisted) toast('Pencarian disimpan pada browser ini.');
+};
+$('search-name').oninput = () => $('search-name').setCustomValidity('');
+$('search-library-list').onclick = e => {
+  const remove = e.target.closest('[data-search-delete]');
+  if (remove) { searches.splice(Number(remove.dataset.searchDelete), 1); savePrefs(STORAGE.searches, searches); renderSearchLibrary(); $('save-search-open').focus(); return; }
+  const loadSearch = e.target.closest('[data-search-load]');
+  if (!loadSearch) return;
+  const filters = searches[Number(loadSearch.dataset.searchLoad)]?.filters;
+  if (!filters) return;
+  $('reset').click();
+  for (const k of filterKeys) state[k] = typeof filters[k] === 'string' ? filters[k] : '';
+  state.minQuota = nonnegative(state.minQuota); state.minSalary = nonnegative(state.minSalary);
+  state.majors = Array.isArray(filters.majors) ? filters.majors.filter(m => typeof m === 'string' && majorNames.includes(m)) : [];
+  state.allMajors = filters.allMajors === true;
+  state.sort = ['quota', 'salary', 'name'].includes(filters.sort) ? filters.sort : 'quota';
+  for (const k of filterKeys) if ($(k)) $(k).value = state[k];
+  $('sort').value = state.sort; $('all-majors').checked = state.allMajors;
+  renderLevels(); refresh(); $('explore').scrollIntoView({ block: 'start' });
+};
+async function shareURL(url, heading) {
+  try {
+    if (navigator.share && narrowLayout.matches) await navigator.share({ title: heading, url });
+    else { await navigator.clipboard.writeText(url); toast('Tautan disalin.'); }
+  } catch (error) {
+    if (error.name !== 'AbortError') toast('Tautan belum dapat dibagikan. Gunakan alamat pada browser.');
+  }
+}
+function shareSearch() {
+  if (state.saved) { toast('Formasi tersimpan bersifat lokal. Matikan filter Tersimpan sebelum membagikan pencarian.'); return; }
+  syncURL(); shareURL(location.href, 'Pencarian formasi CASN');
+}
+$('share-search').onclick = shareSearch;
+$('mobile-share').onclick = shareSearch;
+$('detail-share').onclick = () => {
+  if (!activeRow) return;
+  const url = new URL(location.pathname, location.origin); url.searchParams.set('formasi', activeRow.id);
+  shareURL(url.href, activeRow.nama_jabatan);
+};
+$('mobile-saved').onclick = () => { $('saved').click(); $('explore').scrollIntoView({ block: 'start' }); };
 
 /* ---------- Filter pada ponsel ---------- */
 const narrowLayout = window.matchMedia('(max-width: 860px)');
-function arrangeFilters() { $('filter-disclosure').open = !narrowLayout.matches; }
+const filterRail = document.querySelector('.rail');
+function arrangeFilters() {
+  if ($('filter-dialog').open) $('filter-dialog').close();
+  (narrowLayout.matches ? $('filter-dialog-body') : $('rail-home')).append(filterRail);
+  $('filter-disclosure').open = true;
+}
 arrangeFilters();
 narrowLayout.addEventListener('change', arrangeFilters);
+$('open-filters').onclick = $('mobile-filters').onclick = () => {
+  if (narrowLayout.matches) $('filter-dialog').showModal();
+  else $('filters').scrollIntoView({ block: 'start' });
+};
+$('close-filters').onclick = $('apply-filters').onclick = () => { clearTimeout(window.extraFilterTimer); refresh(); $('filter-dialog').close(); $('open-filters').focus(); };
 
 restoreURL();
-load().then(() => { $('agency').value = state.agency; $('type').value = state.type; });
+renderSearchLibrary();
+load().then(() => {
+  $('agency').value = state.agency; $('type').value = state.type;
+  if (initialFormasi) {
+    const r = rows.find(r => r.id === initialFormasi);
+    r ? details(r) : toast('Formasi dari tautan tidak ditemukan dalam data ini.');
+  }
+});
