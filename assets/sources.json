@@ -1,0 +1,146 @@
+{
+  "Badan Gizi Nasional": {
+    "file": "assets/bgn.png",
+    "domain": "bgn.go.id",
+    "label": "BGN",
+    "source": "https://www.bgn.go.id/favicon.ico",
+    "bytes": 5592
+  },
+  "Badan Intelijen Negara": {
+    "domain": "bin.go.id",
+    "label": "BIN",
+    "file": "assets/bin.png",
+    "source": "https://www.bin.go.id/Theme/images/logo_bin_baru.png"
+  },
+  "Badan Pemeriksa Keuangan": {
+    "domain": "bpk.go.id",
+    "label": "BPK",
+    "file": "assets/bpk.png",
+    "source": "https://www.bpk.go.id/app/uploads/2026/11/bpk-icon-150x150.png"
+  },
+  "Badan Pengawasan Keuangan dan Pembangunan": {
+    "domain": "bpkp.go.id",
+    "label": "BPKP",
+    "file": "assets/bpkp.png",
+    "source": "https://www.bpkp.go.id/assets/images/logo-bpkp.png"
+  },
+  "Badan Pusat Statistik": {
+    "file": "assets/bps.png",
+    "domain": "bps.go.id",
+    "label": "BPS",
+    "source": "https://www.bps.go.id/apple-touch-icon.png",
+    "bytes": 1588
+  },
+  "Badan Siber dan Sandi Negara": {
+    "domain": "bssn.go.id",
+    "label": "BSSN",
+    "file": "assets/bssn.png",
+    "source": "https://www.bssn.go.id/media/uploads/2025/06/logo-bssn-footer.png"
+  },
+  "Kejaksaan Republik Indonesia": {
+    "domain": "kejaksaan.go.id",
+    "label": "Kejaksaan",
+    "file": "assets/kejaksaan.png",
+    "source": "https://kejari-demak.kejaksaan.go.id/wp-content/uploads/2023/09/kejaksaan-1-291x300.png"
+  },
+  "Kementerian Agama": {
+    "file": "assets/kemenag.png",
+    "domain": "kemenag.go.id",
+    "label": "Kemenag",
+    "source": "https://kemenag.go.id/favicon.ico?favicon.0kquumtbxn_0b.ico",
+    "bytes": 4126
+  },
+  "Kementerian Hak Asasi Manusia": {
+    "file": "assets/kemenham.png",
+    "domain": "kemenham.go.id",
+    "label": "KemenHAM",
+    "source": "https://kemenham.go.id/frontend/images/favicon-kemenham.png",
+    "bytes": 2783
+  },
+  "Kementerian Hukum": {
+    "file": "assets/kemenkum.png",
+    "domain": "kemenkum.go.id",
+    "label": "Kemenkum",
+    "source": "https://kemenkum.go.id/images/logo/favicon.ico",
+    "bytes": 5688
+  },
+  "Kementerian Imigrasi dan Pemasyarakatan": {
+    "domain": "kemenimipas.go.id",
+    "label": "Kemenimipas",
+    "file": "assets/kemenimipas.png",
+    "source": "https://kanwilntt.imigrasi.go.id/wp-content/uploads/2025/08/Logo-KEMENIMIPAS-300x300.png"
+  },
+  "Kementerian Kehutanan": {
+    "domain": "kehutanan.go.id",
+    "label": "Kemenhut",
+    "file": "assets/kehutanan.png",
+    "source": "https://www.kehutanan.go.id/favicon.ico"
+  },
+  "Kementerian Kelautan dan Perikanan": {
+    "domain": "kkp.go.id",
+    "label": "KKP",
+    "file": "assets/kkp.png",
+    "source": "https://www.kkp.go.id/assets/brand/logo.png"
+  },
+  "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+    "domain": "bkkbn.go.id",
+    "label": "BKKBN",
+    "file": "assets/bkkbn.png",
+    "source": "https://www-api.kemendukbangga.go.id/storage/app/logo/40847d55-9175-45c1-92f8-ce10cbb0cb7c/23dbc46f-4785-4ac6-8ed7-84f2d49fd058.png"
+  },
+  "Kementerian Kesehatan": {
+    "file": "assets/kemkes.png",
+    "domain": "kemkes.go.id",
+    "label": "Kemenkes",
+    "source": "http://kemkes.go.id/app_asset/favicon/apple-touch-icon.png",
+    "bytes": 1348
+  },
+  "Kementerian Keuangan": {
+    "file": "assets/kemenkeu.png",
+    "domain": "kemenkeu.go.id",
+    "label": "Kemenkeu",
+    "source": "https://www.kemenkeu.go.id/favicon.ico",
+    "bytes": 4854
+  },
+  "Kementerian Koperasi": {
+    "file": "assets/kop.png",
+    "domain": "kop.go.id",
+    "label": "Kemenkop",
+    "source": "https://kop.go.id/images/logo-icon.ico",
+    "bytes": 1173
+  },
+  "Kementerian Luar Negeri": {
+    "file": "assets/kemlu.png",
+    "domain": "kemlu.go.id",
+    "label": "Kemlu",
+    "source": "https://kemlu.go.id/assets/favicon-B-WSlMUK.ico",
+    "bytes": 5599
+  },
+  "Kementerian Pendidikan Dasar dan Menengah": {
+    "file": "assets/kemendikdasmen.png",
+    "domain": "kemendikdasmen.go.id",
+    "label": "Kemendikdasmen",
+    "source": "https://www.kemendikdasmen.go.id/web/image/website/21/favicon?unique=15910e6",
+    "bytes": 4280
+  },
+  "Kementerian Pertanian": {
+    "file": "assets/pertanian.png",
+    "domain": "pertanian.go.id",
+    "label": "Kementan",
+    "source": "https://pertanian.go.id/assets/img/logo.png",
+    "bytes": 3087
+  },
+  "Kepolisian Negara": {
+    "file": "assets/polri.png",
+    "domain": "polri.go.id",
+    "label": "Polri",
+    "source": "https://polri.go.id/assets/images/polri/logo-polri.png",
+    "bytes": 26756
+  },
+  "Mahkamah Agung RI": {
+    "domain": "mahkamahagung.go.id",
+    "label": "MA",
+    "file": "assets/mahkamahagung.png",
+    "source": "https://www.mahkamahagung.go.id/assets/img/logo-mahkamah-agung.png"
+  }
+}
